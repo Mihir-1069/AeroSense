@@ -1,13 +1,10 @@
 # AeroSense AI: Leakage-Free Machine Learning, Deep Sequence Modeling, and Explainable Air Pollution Pattern Analysis and AQI Forecasting
 
 **Authors:**  
-- **Aryan Saini** (ID: `23030173`, Roll: `2301315012`) — `aaryanhitek277@gmail.com`  
-- **Kawalpreet Kaur** (ID: `23030255`, Roll: `2301315019`) — `kirtisadana2005@gmail.com`  
-- **Mihir Kumar** (ID: `23030268`, Roll: `2301315022`) — `mihirk240768singh@gmail.com`  
-- **Abhishek Kumar** (Faculty Guide: `QU0125261068`) — `abhishekkumar.cse@quantumeducation.in`  
-
-**Affiliation:** Department of Computer Science & Engineering (CSE-DS), Quantum School of Technology, Quantum University, Roorkee - 247167, India  
-**Batch / Semester:** 2023 - 2027 | 7th Sem  
+- **Aryan Saini** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`aaryanhitek277@gmail.com`)  
+- **Kawalpreet Kaur** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`kirtisadana2005@gmail.com`)  
+- **Mihir Kumar** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`mihirk240768singh@gmail.com`)  
+- **Abhishek Kumar** — Assistant Professor, Department of Computer Science & Engineering, Quantum University, Roorkee, India (`abhishekkumar.cse@quantumeducation.in`)  
 
 ---
 

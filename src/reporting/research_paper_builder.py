@@ -198,7 +198,7 @@ def build_qu_research_paper(team_members: list, meta: dict) -> tuple[Path, Path]
     ieee_refs = get_ieee_references()
 
     # Frame geometry for IEEE two-column layout
-    header_h = 6.2 * cm
+    header_h = 6.6 * cm
     p1_col_h = PAGE_H - MARGIN_TOP - MARGIN_BOT - header_h - 0.3 * cm
     p1_header_frame = Frame(
         MARGIN_X, PAGE_H - MARGIN_TOP - header_h, FULL_W, header_h,
@@ -248,14 +248,14 @@ def build_qu_research_paper(team_members: list, meta: dict) -> tuple[Path, Path]
             [
                 _author_cell(
                     "Aryan Saini",
-                    "Dept. of CSE (Data Science), Roll: 2301315012",
+                    "Dept. of CSE (Data Science), Quantum School of Technology",
                     "Quantum University, Roorkee, India",
                     "aaryanhitek277@gmail.com",
                     styles,
                 ),
                 _author_cell(
                     "Kawalpreet Kaur",
-                    "Dept. of CSE (Data Science), Roll: 2301315019",
+                    "Dept. of CSE (Data Science), Quantum School of Technology",
                     "Quantum University, Roorkee, India",
                     "kirtisadana2005@gmail.com",
                     styles,
@@ -264,15 +264,15 @@ def build_qu_research_paper(team_members: list, meta: dict) -> tuple[Path, Path]
             [
                 _author_cell(
                     "Mihir Kumar",
-                    "Dept. of CSE (Data Science), Roll: 2301315022",
+                    "Dept. of CSE (Data Science), Quantum School of Technology",
                     "Quantum University, Roorkee, India",
                     "mihirk240768singh@gmail.com",
                     styles,
                 ),
                 _author_cell(
                     "Abhishek Kumar",
-                    "Dept. of CSE (Faculty Guide: QU0125261068)",
-                    "Quantum University, Roorkee, India",
+                    "Assistant Professor, Department of Computer Science & Engineering",
+                    "Quantum School of Technology, Quantum University, Roorkee, India",
                     "abhishekkumar.cse@quantumeducation.in",
                     styles,
                 ),
@@ -499,13 +499,10 @@ def build_qu_research_paper(team_members: list, meta: dict) -> tuple[Path, Path]
     md_text = f"""# AeroSense AI: Leakage-Free Machine Learning, Deep Sequence Modeling, and Explainable Air Pollution Pattern Analysis and AQI Forecasting
 
 **Authors:**  
-- **Aryan Saini** (ID: `23030173`, Roll: `2301315012`) — `aaryanhitek277@gmail.com`  
-- **Kawalpreet Kaur** (ID: `23030255`, Roll: `2301315019`) — `kirtisadana2005@gmail.com`  
-- **Mihir Kumar** (ID: `23030268`, Roll: `2301315022`) — `mihirk240768singh@gmail.com`  
-- **Abhishek Kumar** (Faculty Guide: `QU0125261068`) — `abhishekkumar.cse@quantumeducation.in`  
-
-**Affiliation:** Department of Computer Science & Engineering (CSE-DS), Quantum School of Technology, Quantum University, Roorkee - 247167, India  
-**Batch / Semester:** 2023 - 2027 | 7th Sem  
+- **Aryan Saini** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`aaryanhitek277@gmail.com`)  
+- **Kawalpreet Kaur** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`kirtisadana2005@gmail.com`)  
+- **Mihir Kumar** — Dept. of CSE (Data Science), Quantum School of Technology, Quantum University, Roorkee, India (`mihirk240768singh@gmail.com`)  
+- **Abhishek Kumar** — Assistant Professor, Department of Computer Science & Engineering, Quantum University, Roorkee, India (`abhishekkumar.cse@quantumeducation.in`)  
 
 ---
 
