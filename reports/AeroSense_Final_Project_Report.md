@@ -7,10 +7,9 @@
 ### Project Group Members (Batch 2023 - 2027 | Semester 7 | CSE-DS)
 | Student Name | Student ID & Roll No. | Batch / Sem / Branch | Primary Engineering Ownership |
 | :--- | :--- | :--- | :--- |
-| Aryan Saini | ID: 23030173 | Roll: 2301315012 | 2023 - 2027 | Sem 7 | CSE-DS | Data Engineering, OpenAQ v3 API & Parquet Pipeline |
-| Ayaan Ali | ID: 23030175 | Roll: 2301315013 | 2023 - 2027 | Sem 7 | CSE-DS | Feature Synthesis, CPCB/EPA AQI Engine & Baselines |
-| Kawalpreet Kaur | ID: 23030255 | Roll: 2301315019 | 2023 - 2027 | Sem 7 | CSE-DS | ML/DL Model Architectures, Training & Benchmarking |
-| Mihir Kumar | ID: 23030268 | Roll: 2301315022 | 2023 - 2027 | Sem 7 | CSE-DS | SHAP Explainability, 10-Page Streamlit UI & Reporting |
+| Aryan Saini | ID: 23030173 | Roll: 2301315012 | 2023 - 2027 | Sem 7 | CSE-DS | Data Engineering, OpenAQ v3 API, Feature Synthesis & Cloud Bootstrap |
+| Kawalpreet Kaur | ID: 23030255 | Roll: 2301315019 | 2023 - 2027 | Sem 7 | CSE-DS | CPCB/EPA AQI Engine, ML/DL Model Architectures & Benchmarking |
+| Mihir Kumar | ID: 23030268 | Roll: 2301315022 | 2023 - 2027 | Sem 7 | CSE-DS | SHAP Explainability, 10-Page Streamlit UI, Reporting & QA |
 
 ---
 
@@ -22,8 +21,6 @@ the award of the Degree of **B. Tech**
 By
 
 **Aryan Saini** (Roll No. 2301315012)
-
-**Ayaan Ali** (Roll No. 2301315013)
 
 **Kawalpreet Kaur** (Roll No. 2301315019)
 
@@ -44,7 +41,7 @@ Quantum University, Roorkee
 
 ## CERTIFICATE
 
-This is to certify that the project report entitled **“Air Pollution Pattern Analysis and AQI Forecasting”** being submitted by **Aryan Saini (Roll No. 2301315012), Ayaan Ali (Roll No. 2301315013), Kawalpreet Kaur (Roll No. 2301315019), and Mihir Kumar (Roll No. 2301315022)** in partial fulfillment for the award of the Degree of Bachelor of Technology in Computer Science and Engineering with specialization in Data Science from Computer Science and Engineering department is a record of bonafide work carried out by them under my guidance and supervision.
+This is to certify that the project report entitled **“Air Pollution Pattern Analysis and AQI Forecasting”** being submitted by **Aryan Saini (Roll No. 2301315012), Kawalpreet Kaur (Roll No. 2301315019), and Mihir Kumar (Roll No. 2301315022)** in partial fulfillment for the award of the Degree of Bachelor of Technology in Computer Science and Engineering with specialization in Data Science from Computer Science and Engineering department is a record of bonafide work carried out by them under my guidance and supervision.
 
 (Name & Signature)
 **HoD, CSE & Dean Academics, QU**
@@ -181,16 +178,15 @@ The core problem addressed by this B.Tech project is the design, implementation,
 
 ### 1.5 Project Objectives and Team Engineering Ownership
 
-To resolve RQ1–RQ5, the four-member CSE-DS project team divided the AeroSense AI architecture into four cohesive engineering workstreams under the supervision of Mr. Abhishek Kumar (QU0125261068), as documented in Table 1.3.
+To resolve RQ1–RQ5, the three-member CSE-DS project team divided the AeroSense AI architecture into cohesive engineering workstreams under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), as documented in Table 1.3.
 
-**Table 1.3: B.Tech CSE-DS Project Team Roster, Roll Numbers, and Modular Engineering Ownership**
+**Table 1.3: B.Tech CSE-DS Project Team Roster, Roll Numbers, Emails, and Modular Engineering Ownership**
 
-| Student Name | Student ID | University Roll No. | Batch / Sem / Branch | Owned Subsystems & Core Deliverables |
+| Student Name | Student ID | University Roll No. | Email & Batch / Sem / Branch | Owned Subsystems & Core Deliverables |
 | :--- | :--- | :--- | :--- | :--- |
-| Aryan Saini | 23030173 | 2301315012 | 2023-2027 | Sem 7 | CSE-DS | OpenAQ API v3 client, rate-limit backoff, ingestion, schema validation, IQR x3 cleaning, <=6h interpolation, Apache Parquet storage & Cloud bootstrap |
-| Ayaan Ali | 23030175 | 2301315013 | 2023-2027 | Sem 7 | CSE-DS | Dual CPCB (2014) & US EPA (2018) AQI engines, partial-panel disclosure logic, 34 leakage-free cyclical/lag/rolling features, sliding-window tensors & 3 naive baselines |
-| Kawalpreet Kaur | 23030255 | 2301315019 | 2023-2027 | Sem 7 | CSE-DS | 6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, Causal TCN, Transformer), chronological 70/15/15 trainer, early stopping & empirical benchmarking |
-| Mihir Kumar | 23030268 | 2301315022 | 2023-2027 | Sem 7 | CSE-DS | Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine distance engine, automated PDF/PPTX reporting & 46-test QA suite |
+| Aryan Saini | 23030173 | 2301315012 | aaryanhitek277@gmail.com (2023-27 | Sem 7 | CSE-DS) | OpenAQ API v3 client, rate-limit backoff, ingestion, validation, IQR x3 cleaning, <=6h interpolation, 34 leakage-free features, Parquet storage & Cloud bootstrap |
+| Kawalpreet Kaur | 23030255 | 2301315019 | kirtisadana2005@gmail.com (2023-27 | Sem 7 | CSE-DS) | Dual CPCB/EPA AQI engines, partial-panel disclosure, 3 baselines, 6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, TCN, Transformer) & benchmarking |
+| Mihir Kumar | 23030268 | 2301315022 | mihirk240768singh@gmail.com (2023-27 | Sem 7 | CSE-DS) | Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine engine, automated IEEE/PDF/PPTX reporting & 46-test QA suite |
 
 
 ### 1.6 Scope, Geographical Phasing Strategy, and Report Organization
@@ -1310,9 +1306,9 @@ First, .gitignore excludes binary .parquet and .pkl files, so Cloud containers b
 
 Apache Parquet (via PyArrow with Snappy compression) is a columnar binary format that preserves exact UTC nanosecond timestamps, boolean imputation masks, and float64 precision while reducing disk footprint by 5x and reading 2,161-row datasets in <4 ms.
 
-**Q15. How was the project workload divided among the four group members?**
+**Q15. How was the project workload divided among the group members?**
 
-Aryan Saini (2301315012) built the OpenAQ v3 API client, ingestion, validation, cleaning, Parquet storage, and Cloud bootstrap; Ayaan Ali (2301315013) built the CPCB/EPA AQI engines, 34-feature matrix, sequence builder, and naive baselines; Kawalpreet Kaur (2301315019) built and benchmarked the 6 ML and 4 PyTorch DL models; and Mihir Kumar (2301315022) built the SHAP explainability module, 10-page Streamlit UI, MapLibre spatial analytics, automated PDF/PPTX reporting, and 46-test QA suite.
+Under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), Aryan Saini (2301315012, aaryanhitek277@gmail.com) built the OpenAQ v3 API client, ingestion, validation, cleaning, 34-feature engineering, Parquet storage, and Cloud bootstrap; Kawalpreet Kaur (2301315019, kirtisadana2005@gmail.com) built the CPCB/EPA AQI engines, naive baselines, and benchmarked all 6 ML and 4 PyTorch DL models; and Mihir Kumar (2301315022, mihirk240768singh@gmail.com) built the SHAP explainability module, 10-page Streamlit UI, MapLibre spatial analytics, automated IEEE/PDF/PPTX reporting, and 46-test QA suite.
 
 **Q16. Why do you include three naive baselines (Persistence, Seasonal Naive 24h, Rolling Mean 24h) in your leaderboard?**
 

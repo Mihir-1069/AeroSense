@@ -43,11 +43,17 @@ REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Shared Team & Faculty Metadata
 TEAM_MEMBERS = [
-    ["Aryan Saini", "ID: 23030173 | Roll: 2301315012", "2023 - 2027 | Sem 7 | CSE-DS", "Data Engineering, OpenAQ v3 API & Parquet Pipeline"],
-    ["Ayaan Ali", "ID: 23030175 | Roll: 2301315013", "2023 - 2027 | Sem 7 | CSE-DS", "Feature Synthesis, CPCB/EPA AQI Engine & Baselines"],
-    ["Kawalpreet Kaur", "ID: 23030255 | Roll: 2301315019", "2023 - 2027 | Sem 7 | CSE-DS", "ML/DL Model Architectures, Training & Benchmarking"],
-    ["Mihir Kumar", "ID: 23030268 | Roll: 2301315022", "2023 - 2027 | Sem 7 | CSE-DS", "SHAP Explainability, 10-Page Streamlit UI & Reporting"],
+    ["Aryan Saini", "ID: 23030173 | Roll: 2301315012", "2023 - 2027 | Sem 7 | CSE-DS", "Data Engineering, OpenAQ v3 API, Feature Synthesis & Cloud Bootstrap"],
+    ["Kawalpreet Kaur", "ID: 23030255 | Roll: 2301315019", "2023 - 2027 | Sem 7 | CSE-DS", "CPCB/EPA AQI Engine, ML/DL Model Architectures & Benchmarking"],
+    ["Mihir Kumar", "ID: 23030268 | Roll: 2301315022", "2023 - 2027 | Sem 7 | CSE-DS", "SHAP Explainability, 10-Page Streamlit UI, Reporting & QA"],
 ]
+
+TEAM_EMAILS = {
+    "Aryan Saini": "aaryanhitek277@gmail.com",
+    "Kawalpreet Kaur": "kirtisadana2005@gmail.com",
+    "Mihir Kumar": "mihirk240768singh@gmail.com",
+    "Mr. Abhishek Kumar": "abhishekkumar.cse@quantumeducation.in",
+}
 
 INSTITUTE_META = {
     "project_title": "Air Pollution Pattern Analysis and AQI Forecasting (AeroSense AI: Global Air Pollution Pattern Analysis and AQI Forecasting Using Machine Learning and Deep Learning)",
@@ -60,6 +66,7 @@ INSTITUTE_META = {
     "city_state": "Roorkee - 247167, Uttarakhand, India",
     "session": "Batch 2023 - 2027 | 7th Sem (Session: 2026-27)",
     "guide": "Mr. Abhishek Kumar (QU0125261068)",
+    "guide_email": "abhishekkumar.cse@quantumeducation.in",
     "hod": "HoD, CSE & Dean Academics, Quantum University",
 }
 
@@ -164,179 +171,9 @@ def build_synopsis():
 
 # 2. IEEE-STYLE RESEARCH PAPER (PDF + MD)
 def build_research_paper():
-    styles = _build_styles()
-    pdf_path = REPORTS_DIR / "AeroSense_Research_Paper.pdf"
-    md_path = REPORTS_DIR / "AeroSense_Research_Paper.md"
+    from src.reporting.research_paper_builder import build_qu_research_paper
+    return build_qu_research_paper(TEAM_MEMBERS, INSTITUTE_META)
 
-    doc = SimpleDocTemplate(
-        str(pdf_path), pagesize=A4,
-        leftMargin=0.65 * inch, rightMargin=0.65 * inch,
-        topMargin=0.65 * inch, bottomMargin=0.65 * inch,
-    )
-    el = []
-
-    el.append(Paragraph("RESEARCH MANUSCRIPT (IEEE TECHNICAL FORMAT)", styles["SubHero"]))
-    el.append(Paragraph(
-        "AeroSense AI: Leakage-Free Machine Learning, Deep Sequence Modeling, and Explainable Air Quality Forecasting Using Real-Time OpenAQ v3 Telemetry",
-        styles["TitleHero"]
-    ))
-    el.append(Paragraph(
-        "<b>Aryan Saini</b><sup>1</sup>, <b>Ayaan Ali</b><sup>1</sup>, <b>Kawalpreet Kaur</b><sup>1</sup>, <b>Mihir Kumar</b><sup>1</sup>, and <b>Mr. Abhishek Kumar</b><sup>1</sup><br/>"
-        "<i><sup>1</sup>Department of Computer Science &amp; Engineering (Data Science) [CSE-DS], Batch 2023 - 2027, Semester 7</i><br/>"
-        "<i>Student IDs / Roll Nos.: 23030173 / 2301315012, 23030175 / 2301315013, 23030255 / 2301315019, 23030268 / 2301315022 | Faculty Guide ID: QU0125261068</i>",
-        styles["Center"]
-    ))
-    el.append(Spacer(1, 8))
-
-    el.append(Paragraph(
-        "<b><i>Abstract</i>—Rapid urbanization across South Asia has intensified acute fine particulate matter (PM2.5) episodes, necessitating accurate short-term forecasting and transparent regulatory Air Quality Index (AQI) analytics. Many empirical forecasting studies suffer from temporal data leakage via shuffled cross-validation and fail to disclose sensor gaps when computing composite AQI indices. This paper presents AeroSense AI, an open, modular ML/DL engineering platform combining OpenAQ API v3 data acquisition, bounded physical cleaning, dual Indian CPCB and US EPA AQI calculators, 34 engineered temporal/lag/rolling features, and strict chronological (70%/15%/15%) benchmarking across 3 naive baselines, 6 tabular ML algorithms, and 4 PyTorch deep learning architectures (LSTM, GRU, Temporal Convolutional Network, and Encoder-only Transformer). Experiments on live 30-day Indian telemetry (Delhi R K Puram, Lucknow Talkatora, Hyderabad Zoo Park; 2,157 records) reveal WHO 24-hour exceedance rates of 92.2%–98.6%. Under strict chronological testing, autoregressive linear regressors (MAE = 23.803 µg/m³, R² = 0.854 on live Delhi R K Puram; MAE = 9.449 µg/m³, R² = 0.906 on 90-day calibration data) and self-attention Transformers (MAE = 9.580 µg/m³, R² = 0.903) significantly outperform seasonal naive baselines (55.515 and 30.966 µg/m³ MAE). Notably, tree ensembles degrade under autumn-to-winter distributional shift due to bounded leaf extrapolation, highlighting critical architectural trade-offs validated by TreeSHAP attribution (lag_1 mean |SHAP| = 26.91 µg/m³).</b>",
-        styles["Body"]
-    ))
-    el.append(Paragraph("<b><i>Index Terms</i>—Air Quality Forecasting, PM2.5, OpenAQ API v3, Chronological Validation, Deep Sequence Modeling, SHAP Explainability, CPCB AQI.</b>", styles["Body"]))
-
-    el.append(Paragraph("I. INTRODUCTION", styles["H1"]))
-    el.append(Paragraph(
-        "Fine particulate matter (PM2.5, aerodynamic diameter ≤ 2.5 µm) penetrates deep into human alveolar tissues and systemic circulation, elevating cardiopulmonary mortality. Across the Indo-Gangetic Plain (IGP), nocturnal boundary-layer inversions, regional biomass burning, and vehicular emissions produce extreme diurnal and seasonal swings. While open telemetry networks such as OpenAQ aggregate regulatory ground monitors worldwide, transforming raw sensor streams into reproducible forecasts requires rigorous engineering: handling OpenAQ v3 sensor-level pagination, auditing out-of-range spikes, avoiding lookahead bias in feature generation, and reporting AQI completeness honestly.",
-        styles["Body"]
-    ))
-
-    el.append(Paragraph("II. RELATED WORK & IDENTIFIED GAPS", styles["H1"]))
-    el.append(Paragraph(
-        "Prior air quality modeling literature utilizes ARIMA, Random Forests, XGBoost, and recurrent neural networks (LSTM/GRU). However, three methodological weaknesses persist across applied student and academic implementations: (1) randomized k-fold or train_test_split partitioning that leaks temporally adjacent autocorrelated readings from future hours into training batches; (2) computing rolling statistics over unshifted target series; and (3) reporting CPCB/EPA AQI as complete even when gaseous sensors (SO2, CO, O3) are offline. AeroSense AI eliminates all three defects structurally.",
-        styles["Body"]
-    ))
-
-    el.append(Paragraph("III. DATA ACQUISITION & PREPROCESSING PIPELINE", styles["H1"]))
-    el.append(Paragraph(
-        "Live observations are queried via an authenticated OpenAQ API v3 client (X-API-Key) targeting /v3/locations (filtered by ISO code and parameters_id) and /v3/sensors/{id}/hours with UTC ISO-8601 datetime_from/datetime_to bounds. Validation enforces non-negative sensor thresholds (PM2.5 ∈ [0, 1000] µg/m³) and station-timestamp deduplication. Cleaning applies per-station IQR × 3 outlier removal and hourly resampling with bounded linear time interpolation (limit = 6 hours), recording an explicit is_imputed boolean mask while preserving static coordinates and provenance metadata.",
-        styles["Body"]
-    ))
-
-    live_tbl = [
-        ["Live OpenAQ v3 Station (Oct-Nov 2026)", "Valid Hours", "Mean ± Std (µg/m³)", "Min - Max", "WHO Breach (>15)", "NAAQS Breach (>60)"],
-        ["R K Puram, Delhi - DPCC (ID: 17)", "639", "177.81 ± 95.74", "1.00 - 501.00", "98.6%", "92.3%"],
-        ["Talkatora, Lucknow - CPCB (ID: 407)", "641", "85.64 ± 50.82", "4.34 - 265.00", "92.2%", "68.3%"],
-        ["Zoo Park, Hyderabad - TSPCB (ID: 2456)", "627", "52.71 ± 19.43", "9.50 - 87.00", "97.4%", "36.0%"],
-    ]
-    el.append(_styled_table(live_tbl, [2.05 * inch, 0.72 * inch, 1.15 * inch, 0.95 * inch, 1.0 * inch, 1.03 * inch]))
-    el.append(Spacer(1, 6))
-    _add_figure(el, "fig1_live_station_profiles.png", "Fig. 1. Live OpenAQ v3 Indian station daily trends (A) and IST diurnal boundary-layer profiles (B).", styles, width_in=6.5)
-
-    el.append(Paragraph("IV. METHODOLOGY & MATHEMATICAL FORMULATION", styles["H1"]))
-    el.append(Paragraph(
-        "A. Dual-Standard AQI Computation: For each criteria pollutant p, sub-index I_p is computed via piecewise-linear interpolation between regulatory breakpoints [BP_lo, BP_hi] and AQI bounds [I_lo, I_hi], assigning AQI = max_p(I_p) alongside an explicit is_complete boolean.",
-        styles["Body"]
-    ))
-    el.append(Paragraph("I_p = round( ((I_hi - I_lo) / (BP_hi - BP_lo)) * (C_p - BP_lo) + I_lo )", styles["Formula"]))
-    el.append(Paragraph(
-        "B. Leakage-Free Feature Engineering: Calendar periodicities are projected onto orthogonal trigonometric harmonics: hour_sin = sin(2π·h/24), hour_cos = cos(2π·h/24), and similarly for day-of-week (period 7) and month (period 12). Autoregressive lags (1, 3, 6, 12, 24 h), shifted rolling aggregations (mean, std, min, max over 3, 6, 12, 24 h computed strictly on y_{t-1}), and momentum trend_24 = y_{t-1} - y_{t-24} form the tabular design matrix.",
-        styles["Body"]
-    ))
-    el.append(Paragraph(
-        "C. Deep Sequence Architectures: Univariate MinMax-scaled sliding windows X ∈ R^(N × 24 × 1) feed four PyTorch architectures trained under Adam (lr=0.001), MSE loss, gradient clipping (max norm 1.0), ReduceLROnPlateau, and early stopping: (1) 2-layer LSTM (hidden=64), (2) 2-layer GRU (hidden=64), (3) 4-level dilated causal TCN (dilation=2^i, kernel=3, BatchNorm + Dropout=0.2), and (4) Encoder-only Transformer (d_model=64, 4 attention heads, 2 encoder layers with learned positional embeddings).",
-        styles["Body"]
-    ))
-
-    el.append(Paragraph("V. EXPERIMENTAL RESULTS & EMPIRICAL ANALYSIS", styles["H1"]))
-    el.append(Paragraph(
-        "All experiments strictly enforce chronological 70% Train / 15% Validation / 15% Held-Out Test partitioning. Table II reports controlled 90-day hourly benchmark evaluations (Delhi Anand Vihar, n=2,161) comparing 3 baselines, 6 ML algorithms, and 4 PyTorch DL models at 1-hour horizon alongside 24-hour multi-step LSTM.",
-        styles["Body"]
-    ))
-
-    bench_tbl = [
-        ["Model", "Category / Horizon", "Test MAE (µg/m³)", "Test RMSE (µg/m³)", "Test R²", "Train Time"],
-        ["LinearRegression", "ML Tabular (h=1)", "9.449", "11.947", "0.906", "0.03s"],
-        ["Ridge (alpha=1.0)", "ML Tabular (h=1)", "9.457", "11.948", "0.906", "0.00s"],
-        ["Transformer (PyTorch)", "DL Attention (h=1)", "9.580", "12.124", "0.903", "12.3s"],
-        ["RandomForest", "ML Ensemble (h=1)", "9.930", "12.402", "0.898", "0.26s"],
-        ["HistGradientBoosting", "ML Boosting (h=1)", "10.149", "12.534", "0.896", "5.75s"],
-        ["GRU (PyTorch)", "DL Recurrent (h=1)", "10.161", "12.976", "0.889", "9.3s"],
-        ["XGBoost", "ML Boosting (h=1)", "10.319", "13.023", "0.888", "3.82s"],
-        ["ExtraTrees", "ML Ensemble (h=1)", "10.575", "13.139", "0.886", "0.15s"],
-        ["LSTM (PyTorch)", "DL Recurrent (h=1)", "10.838", "13.579", "0.878", "4.2s"],
-        ["TCN (PyTorch)", "DL Causal Conv (h=1)", "11.851", "14.653", "0.858", "4.4s"],
-        ["Seasonal Naive (24h)", "Baseline", "30.966", "38.726", "0.008", "—"],
-        ["Historical Mean", "Baseline", "32.139", "39.182", "-0.016", "—"],
-        ["Persistence", "Baseline", "40.117", "49.392", "-0.614", "—"],
-        ["LSTM Multi-Step (h=24)", "DL Direct 24h", "30.288", "37.029", "0.094", "9.0s"],
-    ]
-    el.append(_styled_table(bench_tbl, [1.55 * inch, 1.35 * inch, 1.05 * inch, 1.1 * inch, 0.85 * inch, 0.9 * inch]))
-    el.append(Spacer(1, 6))
-    _add_figure(el, "fig2_model_benchmark.png", "Fig. 2. Controlled 1-step chronological test comparison across traditional ML and PyTorch DL architectures.", styles, width_in=6.5)
-
-    el.append(Paragraph(
-        "Live Telemetry Benchmark & Non-Stationarity Finding: Evaluated on live OpenAQ R K Puram (n=639, Oct-Nov 2026), LinearRegression achieved MAE = 23.803 µg/m³ (R² = 0.854) and Ridge achieved 24.714 µg/m³ (R² = 0.839), whereas RandomForest (26.534 MAE, R² = 0.802), HistGradientBoosting (32.799 MAE, R² = 0.744), and XGBoost (33.479 MAE, R² = 0.714) suffered higher error during November peak smog excursions (up to 501.0 µg/m³). Because axis-aligned decision trees predict piecewise-constant leaf averages bounded by max(y_train), they cannot extrapolate linearly beyond training peaks under acute seasonal regime shifts, whereas linear/ridge regressors extrapolate smoothly along lag_1 and trend_24.",
-        styles["Body"]
-    ))
-    _add_figure(el, "fig3_forecast_residuals.png", "Fig. 3. Chronological test split forecast trajectory (A) and residual distribution (B).", styles, width_in=6.5)
-
-    el.append(Paragraph("VI. EXPLAINABLE AI & PUBLIC HEALTH IMPLICATIONS", styles["H1"]))
-    el.append(Paragraph(
-        "TreeSHAP attribution on the held-out test set identifies immediate persistence lag_1 (mean |SHAP| = 26.91 µg/m³) as the primary predictive driver, followed by diurnal boundary-layer phase hour_sin (2.58 µg/m³), hour (2.09 µg/m³), and 24-hour momentum trend_24 (1.39 µg/m³). Concurrently, live CPCB compliance auditing reveals 24.3% Very Poor and 6.8% Severe hourly conditions across the monitored Indian stations.",
-        styles["Body"]
-    ))
-    _add_figure(el, "fig4_shap_importance.png", "Fig. 4. Top-10 Mean |SHAP| feature attributions explaining PM2.5 test predictions.", styles, width_in=5.8)
-    _add_figure(el, "fig5_aqi_exceedance.png", "Fig. 5. Live CPCB AQI categorical breakdown (A) and WHO vs. Indian NAAQS breach rates (B).", styles, width_in=6.5)
-
-    el.append(Paragraph("VII. CONCLUSION & FUTURE WORK", styles["H1"]))
-    el.append(Paragraph(
-        "AeroSense AI establishes a reproducible, rigorously tested (41/41 pytest pass rate) framework bridging raw OpenAQ v3 streams and explainable air quality forecasting. Future Phase 2 expansion will integrate ECMWF ERA5 meteorological reanalysis (planetary boundary-layer height, wind vectors, relative humidity) and spatial Graph Neural Networks (ST-GNNs) across global cities.",
-        styles["Body"]
-    ))
-
-    el.append(Paragraph("REFERENCES", styles["H1"]))
-    refs = [
-        "[1] Central Pollution Control Board (CPCB), 'National Air Quality Index,' Ministry of Environment, Forest & Climate Change, Govt. of India, 2014.",
-        "[2] U.S. EPA, 'Technical Assistance Document for the Reporting of Daily Air Quality — the Air Quality Index (AQI),' EPA-454/B-18-007, 2018.",
-        "[3] World Health Organization, 'WHO Global Air Quality Guidelines: Particulate Matter, Ozone, Nitrogen Dioxide, Sulfur Dioxide and Carbon Monoxide,' 2021.",
-        "[4] S. Hochreiter and J. Schmidhuber, 'Long Short-Term Memory,' Neural Computation, vol. 9, no. 8, pp. 1735-1780, 1997.",
-        "[5] S. Bai, J. Z. Kolter, and V. Koltun, 'An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling,' arXiv:1803.01271, 2018.",
-        "[6] A. Vaswani et al., 'Attention Is All You Need,' Advances in Neural Information Processing Systems (NeurIPS), 2017.",
-        "[7] S. M. Lundberg and S.-I. Lee, 'A Unified Approach to Interpreting Model Predictions,' NeurIPS, 2017.",
-        "[8] OpenAQ API v3 Documentation, https://docs.openaq.org/, Accessed Nov. 2026.",
-    ]
-    for r in refs:
-        el.append(Paragraph(r, styles["Bullet"]))
-
-    doc.build(el, onFirstPage=_footer_canvas("AeroSense AI — IEEE Research Manuscript"), onLaterPages=_footer_canvas("AeroSense AI — IEEE Research Manuscript"))
-
-    md_text = f"""# AeroSense AI: Leakage-Free Machine Learning, Deep Sequence Modeling, and Explainable Air Quality Forecasting Using Real-Time OpenAQ v3 Telemetry
-
-**Authors:** Aryan Saini (ID: 23030173, Roll: 2301315012), Ayaan Ali (ID: 23030175, Roll: 2301315013), Kawalpreet Kaur (ID: 23030255, Roll: 2301315019), Mihir Kumar (ID: 23030268, Roll: 2301315022) | **Faculty Guide:** Mr. Abhishek Kumar (QU0125261068)  
-**Affiliation:** {INSTITUTE_META['department']} | **Batch / Sem:** {INSTITUTE_META['session']}
-
----
-
-## Abstract
-AeroSense AI unifies OpenAQ v3 live ingestion, bounded data validation/imputation, dual Indian CPCB & US EPA AQI transparency, 34 engineered time-series features, strict chronological (70/15/15) benchmarking across 3 naive baselines, 6 ML algorithms, and 4 PyTorch deep learning architectures (LSTM, GRU, TCN, Transformer), plus SHAP interpretability. Live 30-day Indian telemetry (`n = 2,157` rows across Delhi R K Puram, Lucknow Talkatora, Hyderabad Zoo Park) documents WHO exceedance rates of `92.2%–98.6%`. Chronological testing achieves `9.449 µg/m³` MAE (`R² = 0.906`) for LinearRegression and `9.580 µg/m³` (`R² = 0.903`) for Transformer on controlled data, and `23.803 µg/m³` MAE (`R² = 0.854`, 57.1% improvement over Seasonal Naive) on live Delhi R K Puram measurements.
-
-## Observed Live OpenAQ v3 Station Statistics (Oct–Nov 2026)
-| Station | Valid Hours | Mean ± Std (µg/m³) | Min - Max | WHO Breach (>15) | NAAQS Breach (>60) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| R K Puram, Delhi - DPCC | 639 | 177.81 ± 95.74 | 1.00 - 501.00 | 98.6% | 92.3% |
-| Talkatora, Lucknow - CPCB | 641 | 85.64 ± 50.82 | 4.34 - 265.00 | 92.2% | 68.3% |
-| Zoo Park, Hyderabad - TSPCB | 627 | 52.71 ± 19.43 | 9.50 - 87.00 | 97.4% | 36.0% |
-
-## Controlled Benchmark Comparison (90-Day Delhi Anand Vihar, n=2,161)
-- **Top ML (1-step)**: `LinearRegression` (`MAE=9.449`, `RMSE=11.947`, `R²=0.906`), `Ridge` (`9.457`, `0.906`), `RandomForest` (`9.930`, `0.898`), `HistGradientBoosting` (`10.149`, `0.896`), `XGBoost` (`10.319`, `0.888`), `ExtraTrees` (`10.575`, `0.886`).
-- **PyTorch DL (1-step)**: `Transformer` (`MAE=9.580`, `RMSE=12.124`, `R²=0.903`), `GRU` (`10.161`, `0.889`), `LSTM` (`10.838`, `0.878`), `TCN` (`11.851`, `0.858`).
-- **PyTorch DL (24-step Multi-Horizon)**: `LSTM` (`MAE=30.288`, `RMSE=37.029`, `R²=0.094`).
-- **Baselines**: `Seasonal Naive` (`30.966`, `R²=0.008`), `Historical Mean` (`32.139`, `R²=-0.016`), `Persistence` (`40.117`, `R²=-0.614`).
-
-## Live Delhi R K Puram Evaluation (n=639)
-- **LinearRegression**: `MAE=23.803`, `RMSE=30.540`, `R²=0.854`
-- **Ridge**: `MAE=24.714`, `RMSE=32.074`, `R²=0.839`
-- **RandomForest**: `MAE=26.534`, `RMSE=35.573`, `R²=0.802`
-- **Seasonal Naive Baseline**: `MAE=55.515`, `RMSE=71.767`, `R²=0.165`
-
-![Live Stations](figures/fig1_live_station_profiles.png)
-![Model Benchmark](figures/fig2_model_benchmark.png)
-![Forecast Residuals](figures/fig3_forecast_residuals.png)
-![SHAP Attribution](figures/fig4_shap_importance.png)
-![AQI Exceedance](figures/fig5_aqi_exceedance.png)
-"""
-    md_path.write_text(md_text, encoding="utf-8")
-    return pdf_path, md_path
 
 # 3. COMPLETE FINAL-YEAR B.TECH PROJECT REPORT (PDF + MD)
 def build_project_report():

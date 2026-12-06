@@ -434,7 +434,7 @@ def build_detailed_project_report(
         el.append(Spacer(1, 0.2 * inch))
         el.append(Paragraph(
             "This is to certify that the project report entitled <b>“Air Pollution Pattern Analysis and AQI Forecasting”</b> "
-            "being submitted by <b>Aryan Saini (Roll No. 2301315012), Ayaan Ali (Roll No. 2301315013), Kawalpreet Kaur "
+            "being submitted by <b>Aryan Saini (Roll No. 2301315012), Kawalpreet Kaur "
             "(Roll No. 2301315019), and Mihir Kumar (Roll No. 2301315022)</b> in partial fulfillment for the award of the Degree "
             "of Bachelor of Technology in Computer Science and Engineering with specialization in Data Science from Computer Science "
             "and Engineering department is a record of bonafide work carried out by them under my guidance and supervision.",
@@ -471,7 +471,6 @@ def build_detailed_project_report(
         decl_tbl = [
             ["Student Name", "Student ID", "Roll No.", "Signature"],
             ["Aryan Saini", "23030173", "2301315012", ""],
-            ["Ayaan Ali", "23030175", "2301315013", ""],
             ["Kawalpreet Kaur", "23030255", "2301315019", ""],
             ["Mihir Kumar", "23030268", "2301315022", ""],
         ]

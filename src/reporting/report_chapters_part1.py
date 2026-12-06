@@ -176,21 +176,20 @@ def append_chapters_1_to_4(
 
     el.append(sec("1.5 Project Objectives and Team Engineering Ownership", qstyles))
     el.append(Paragraph(
-        "To resolve RQ1–RQ5, the four-member CSE-DS project team divided the AeroSense AI architecture into four cohesive engineering "
-        "workstreams under the supervision of Mr. Abhishek Kumar (QU0125261068), as documented in Table 1.3.",
+        "To resolve RQ1–RQ5, the three-member CSE-DS project team divided the AeroSense AI architecture into cohesive engineering "
+        "workstreams under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), as documented in Table 1.3.",
         qstyles["Body"],
     ))
     add_table_block(
-        el, "1.3", "B.Tech CSE-DS Project Team Roster, Roll Numbers, and Modular Engineering Ownership",
+        el, "1.3", "B.Tech CSE-DS Project Team Roster, Roll Numbers, Emails, and Modular Engineering Ownership",
         [
-            ["Student Name", "Student ID", "University Roll No.", "Batch / Sem / Branch", "Owned Subsystems & Core Deliverables"],
-            ["Aryan Saini", "23030173", "2301315012", "2023-2027 | Sem 7 | CSE-DS", "OpenAQ API v3 client, rate-limit backoff, ingestion, schema validation, IQR x3 cleaning, <=6h interpolation, Apache Parquet storage & Cloud bootstrap"],
-            ["Ayaan Ali", "23030175", "2301315013", "2023-2027 | Sem 7 | CSE-DS", "Dual CPCB (2014) & US EPA (2018) AQI engines, partial-panel disclosure logic, 34 leakage-free cyclical/lag/rolling features, sliding-window tensors & 3 naive baselines"],
-            ["Kawalpreet Kaur", "23030255", "2301315019", "2023-2027 | Sem 7 | CSE-DS", "6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, Causal TCN, Transformer), chronological 70/15/15 trainer, early stopping & empirical benchmarking"],
-            ["Mihir Kumar", "23030268", "2301315022", "2023-2027 | Sem 7 | CSE-DS", "Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine distance engine, automated PDF/PPTX reporting & 46-test QA suite"],
+            ["Student Name", "Student ID", "University Roll No.", "Email & Batch / Sem / Branch", "Owned Subsystems & Core Deliverables"],
+            ["Aryan Saini", "23030173", "2301315012", "aaryanhitek277@gmail.com (2023-27 | Sem 7 | CSE-DS)", "OpenAQ API v3 client, rate-limit backoff, ingestion, validation, IQR x3 cleaning, <=6h interpolation, 34 leakage-free features, Parquet storage & Cloud bootstrap"],
+            ["Kawalpreet Kaur", "23030255", "2301315019", "kirtisadana2005@gmail.com (2023-27 | Sem 7 | CSE-DS)", "Dual CPCB/EPA AQI engines, partial-panel disclosure, 3 baselines, 6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, TCN, Transformer) & benchmarking"],
+            ["Mihir Kumar", "23030268", "2301315022", "mihirk240768singh@gmail.com (2023-27 | Sem 7 | CSE-DS)", "Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine engine, automated IEEE/PDF/PPTX reporting & 46-test QA suite"],
         ],
-        [2.5 * cm, 1.8 * cm, 2.2 * cm, 2.4 * cm, 6.0 * cm],
-        qstyles, font_pt=8.3,
+        [2.3 * cm, 1.6 * cm, 2.0 * cm, 3.2 * cm, 5.8 * cm],
+        qstyles, font_pt=8.0,
     )
 
     el.append(sec("1.6 Scope, Geographical Phasing Strategy, and Report Organization", qstyles))

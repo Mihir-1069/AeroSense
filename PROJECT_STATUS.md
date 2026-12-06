@@ -2,8 +2,8 @@
 
 **Project:** Air Pollution Pattern Analysis and AQI Forecasting (AeroSense AI: Intelligent Global Air Quality Monitoring, Analysis and Forecasting Using Machine Learning and Deep Learning)  
 **Institution:** Department of Computer Science & Engineering, Quantum School of Technology, Quantum University, Roorkee - 247167  
-**Team (Batch 2023 - 2027 | Sem 7 | CSE-DS):** Aryan Saini (`23030173` / `2301315012`), Ayaan Ali (`23030175` / `2301315013`), Kawalpreet Kaur (`23030255` / `2301315019`), Mihir Kumar (`23030268` / `2301315022`)  
-**Faculty Assigned:** `Mr. Abhishek Kumar (QU0125261068)`  
+**Team (Batch 2023 - 2027 | Sem 7 | CSE-DS):** Aryan Saini (`23030173` / `2301315012` / `aaryanhitek277@gmail.com`), Kawalpreet Kaur (`23030255` / `2301315019` / `kirtisadana2005@gmail.com`), Mihir Kumar (`23030268` / `2301315022` / `mihirk240768singh@gmail.com`)  
+**Faculty Assigned:** `Mr. Abhishek Kumar (QU0125261068)` (`abhishekkumar.cse@quantumeducation.in`)  
 **Location:** `c:\Users\mihir\Desktop\AeroSense`  
 **Status:** Complete & Verified  
 

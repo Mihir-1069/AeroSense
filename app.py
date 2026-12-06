@@ -180,23 +180,23 @@ st.markdown('<div class="section-header">👨‍🎓 Project Team & Faculty Supe
 st.caption(
     "**Assigned Project Title:** Air Pollution Pattern Analysis and AQI Forecasting  |  "
     "**Quantum University, Roorkee** (`CSE-DS`, Batch `2023 - 2027`, Sem `7`)  |  "
-    "**Faculty Assigned:** Mr. Abhishek Kumar (QU0125261068)"
+    "**Faculty Assigned:** Mr. Abhishek Kumar (QU0125261068, `abhishekkumar.cse@quantumeducation.in`)"
 )
 team_members = [
-    ("Aryan Saini", "23030173", "2301315012", "Data Engineering, OpenAQ v3 & Parquet"),
-    ("Ayaan Ali", "23030175", "2301315013", "Feature Synthesis, AQI Engine & Baselines"),
-    ("Kawalpreet Kaur", "23030255", "2301315019", "ML & Deep Learning Benchmarking"),
-    ("Mihir Kumar", "23030268", "2301315022", "Explainable AI, UI & Research Reports"),
+    ("Aryan Saini", "23030173", "2301315012", "aaryanhitek277@gmail.com", "Data Engineering, OpenAQ v3, Features & Cloud Bootstrap"),
+    ("Kawalpreet Kaur", "23030255", "2301315019", "kirtisadana2005@gmail.com", "CPCB/EPA AQI Engine, ML & Deep Learning Benchmarking"),
+    ("Mihir Kumar", "23030268", "2301315022", "mihirk240768singh@gmail.com", "Explainable AI (SHAP), Streamlit UI, Reports & QA"),
 ]
-tcols = st.columns(4)
-for col, (name, sid, roll, role) in zip(tcols, team_members):
+tcols = st.columns(3)
+for col, (name, sid, roll, email, role) in zip(tcols, team_members):
     with col:
         st.markdown(
             f"""
-<div class="kpi-card" style="text-align:left; margin-bottom:0.8rem; min-height:122px;">
+<div class="kpi-card" style="text-align:left; margin-bottom:0.8rem; min-height:138px;">
   <div style="font-weight:700; color:#00D4FF; font-size:0.95rem;">{name}</div>
   <div style="font-size:0.76rem; color:#E6EDF3; margin:0.25rem 0;">ID: <code>{sid}</code> | Roll: <code>{roll}</code></div>
   <div style="font-size:0.74rem; color:#8B949E;">2023 - 2027 · Sem 7 · CSE-DS</div>
+  <div style="font-size:0.72rem; color:#79C0FF; margin-top:0.2rem;">{email}</div>
   <div style="font-size:0.74rem; color:#8B949E; margin-top:0.2rem;">{role}</div>
 </div>""",
             unsafe_allow_html=True,
