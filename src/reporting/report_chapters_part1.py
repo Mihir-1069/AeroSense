@@ -21,6 +21,7 @@ def append_chapters_1_to_4(
     add_table_block: Callable,
     add_figure: Callable,
     code_block: Callable,
+    add_figure_pair: Callable | None = None,
 ) -> None:
     """Append exhaustive Chapters 1, 2, 3, and 4 to the ReportLab story list."""
 
@@ -176,20 +177,21 @@ def append_chapters_1_to_4(
 
     el.append(sec("1.5 Project Objectives and Team Engineering Ownership", qstyles))
     el.append(Paragraph(
-        "To resolve RQ1–RQ5, the three-member CSE-DS project team divided the AeroSense AI architecture into cohesive engineering "
+        "To resolve RQ1–RQ5, the four-member CSE-DS project team divided the AeroSense AI architecture into four cohesive engineering "
         "workstreams under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), as documented in Table 1.3.",
         qstyles["Body"],
     ))
     add_table_block(
-        el, "1.3", "B.Tech CSE-DS Project Team Roster, Roll Numbers, Emails, and Modular Engineering Ownership",
+        el, "1.3", "B.Tech CSE-DS Project Team Roster, Roll Numbers, and Modular Engineering Ownership",
         [
-            ["Student Name", "Student ID", "University Roll No.", "Email & Batch / Sem / Branch", "Owned Subsystems & Core Deliverables"],
-            ["Aryan Saini", "23030173", "2301315012", "aaryanhitek277@gmail.com (2023-27 | Sem 7 | CSE-DS)", "OpenAQ API v3 client, rate-limit backoff, ingestion, validation, IQR x3 cleaning, <=6h interpolation, 34 leakage-free features, Parquet storage & Cloud bootstrap"],
-            ["Kawalpreet Kaur", "23030255", "2301315019", "kirtisadana2005@gmail.com (2023-27 | Sem 7 | CSE-DS)", "Dual CPCB/EPA AQI engines, partial-panel disclosure, 3 baselines, 6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, TCN, Transformer) & benchmarking"],
-            ["Mihir Kumar", "23030268", "2301315022", "mihirk240768singh@gmail.com (2023-27 | Sem 7 | CSE-DS)", "Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine engine, automated IEEE/PDF/PPTX reporting & 46-test QA suite"],
+            ["Student Name", "Student ID", "University Roll No.", "Batch / Sem / Branch", "Owned Subsystems & Core Deliverables"],
+            ["Aryan Saini", "23030173", "2301315012", "2023-2027 | Sem 7 | CSE-DS", "OpenAQ API v3 client, rate-limit backoff, ingestion, validation, IQR x3 cleaning, <=6h interpolation, Parquet storage & Cloud bootstrap (aaryanhitek277@gmail.com)"],
+            ["Ayaan Ali", "23030175", "2301315013", "2023-2027 | Sem 7 | CSE-DS", "Dual CPCB (2014) & US EPA (2018) AQI engines, partial-panel disclosure logic, 34 leakage-free cyclical/lag/rolling features, sliding-window tensors & 3 naive baselines"],
+            ["Kawalpreet Kaur", "23030255", "2301315019", "2023-2027 | Sem 7 | CSE-DS", "6 scikit-learn/XGBoost ML pipelines, 4 PyTorch DL models (LSTM, GRU, Causal TCN, Transformer), chronological 70/15/15 trainer & benchmarking (kirtisadana2005@gmail.com)"],
+            ["Mihir Kumar", "23030268", "2301315022", "2023-2027 | Sem 7 | CSE-DS", "Tree/Linear SHAP & permutation explainability, 10-page Streamlit UI, Plotly MapLibre spatial maps, Haversine engine, PDF/DOCX/PPTX reporting & QA (mihirk240768singh@gmail.com)"],
         ],
-        [2.3 * cm, 1.6 * cm, 2.0 * cm, 3.2 * cm, 5.8 * cm],
-        qstyles, font_pt=8.0,
+        [2.4 * cm, 1.7 * cm, 2.1 * cm, 2.5 * cm, 6.2 * cm],
+        qstyles, font_pt=7.9,
     )
 
     el.append(sec("1.6 Scope, Geographical Phasing Strategy, and Report Organization", qstyles))
@@ -753,18 +755,18 @@ def append_chapters_1_to_4(
     add_figure(
         el, fig_dir, "fig6_uml_system_design.png", "Fig. 4.1",
         "AeroSense AI Level-1 DFD (A), UML Class Architecture (B), Execution Sequence Diagram (C) and Control Flow / Use-Case Design (D)",
-        qstyles, width_cm=14.6,
+        qstyles, width_cm=14.4, max_h_cm=9.8,
     )
-    add_figure(
-        el, fig_dir, "fig07_pipeline_flow.png", "Fig. 4.2",
-        "End-to-End Seven-Stage AeroSense AI Data Engineering, Feature Synthesis, Chronological Split, and Model Deployment Pipeline",
-        qstyles, width_cm=14.5,
-    )
-    add_figure(
-        el, fig_dir, "fig08_layer_architecture.png", "Fig. 4.3",
-        "Six-Layer Modular Software Architecture Depicting Package Boundaries Across Config, Data, Domain, ML/DL, XAI, and Streamlit UI",
-        qstyles, width_cm=14.5,
-    )
+    if add_figure_pair is not None:
+        add_figure_pair(
+            el,
+            fig_dir, "fig07_pipeline_flow.png", "Fig. 4.2", "Seven-Stage Data & ML Pipeline Flow",
+            fig_dir, "fig08_layer_architecture.png", "Fig. 4.3", "Six-Layer Modular Software Architecture",
+            qstyles, max_h_cm=6.8,
+        )
+    else:
+        add_figure(el, fig_dir, "fig07_pipeline_flow.png", "Fig. 4.2", "Seven-Stage Pipeline Flow", qstyles)
+        add_figure(el, fig_dir, "fig08_layer_architecture.png", "Fig. 4.3", "Six-Layer Architecture", qstyles)
 
     el.append(sec("4.4 Persistent Storage Architecture and Apache Parquet Schemas", qstyles))
     el.append(Paragraph(

@@ -22,6 +22,7 @@ def append_chapters_5_to_8_and_backmatter(
     add_table_block: Callable,
     add_figure: Callable,
     code_block: Callable,
+    add_figure_pair: Callable | None = None,
 ) -> None:
     """Append exhaustive Chapters 5, 6, 7, 8, References, and Appendices A–B."""
 
@@ -334,20 +335,27 @@ def append_chapters_5_to_8_and_backmatter(
     if not scr_dir.exists():
         scr_dir = fig_dir.parent / "screens"
     screen_specs = [
-        ("scr01_home.png", "Fig. 5.1", "AeroSense AI Home Overview (app.py) with API Connection Status, Architecture Cards, and Team Roster"),
-        ("scr02_data_explorer.png", "Fig. 5.2", "Page 01 — Global Data Explorer Displaying Validated OpenAQ v3 / Benchmark Telemetry and Quality Report"),
-        ("scr03_analytics.png", "Fig. 5.3", "Page 02 — Pollution Analytics Showing Temporal Trends, Diurnal Cycles, and Multi-Station Comparisons"),
-        ("scr04_aqi_intelligence.png", "Fig. 5.4", "Page 03 — AQI Intelligence Displaying Dual CPCB (India) and US EPA Gauges and Sub-Index Breakdowns"),
-        ("scr05_forecasting_studio.png", "Fig. 5.5", "Page 04 — Forecasting Studio Displaying Persisted ML Leaderboard, Test Forecast Overlay, and Baselines"),
-        ("scr06_model_benchmarking.png", "Fig. 5.6", "Page 05 — Model Benchmarking Showing Unified 10-Model ML + PyTorch DL Ranked Test Leaderboard"),
-        ("scr07_explainable_ai.png", "Fig. 5.7", "Page 06 — Explainable AI Showing Feature Importance, SHAP Attributions, and Residual Error Diagnostics"),
-        ("scr08_spatial_hotspots.png", "Fig. 5.8", "Page 07 — Spatial & Hotspot Analysis Displaying MapLibre Dark-Matter Station Map and Regional Contrasts"),
-        ("scr09_health_advisory.png", "Fig. 5.9", "Page 08 — Public Health Risk & Advisory Engine Showing WHO/NAAQS Compliance and Cohort Directives"),
-        ("scr10_research_reports.png", "Fig. 5.10", "Page 09 — Academic Research & Technical Reports Export Studio with 1-Click PDF/HTML/ZIP Downloads"),
-        ("scr11_system_diagnostics.png", "Fig. 5.11", "Page 10 — System Diagnostics & Settings Showing OpenAQ v3 Connectivity Audit and Storage Footprint"),
+        ("scr01_home.png", "Fig. 5.1", "Home Overview (app.py) — API Status & Team Cards"),
+        ("scr02_data_explorer.png", "Fig. 5.2", "Page 01 — Global Data Explorer & Quality Audit"),
+        ("scr03_analytics.png", "Fig. 5.3", "Page 02 — Pollution Analytics & Diurnal Patterns"),
+        ("scr04_aqi_intelligence.png", "Fig. 5.4", "Page 03 — Dual CPCB & US EPA AQI Intelligence"),
+        ("scr05_forecasting_studio.png", "Fig. 5.5", "Page 04 — Forecasting Studio & ML Leaderboard"),
+        ("scr06_model_benchmarking.png", "Fig. 5.6", "Page 05 — Unified ML + DL Model Benchmarking"),
+        ("scr07_explainable_ai.png", "Fig. 5.7", "Page 06 — Explainable AI (SHAP & Residuals)"),
+        ("scr08_spatial_hotspots.png", "Fig. 5.8", "Page 07 — Spatial MapLibre Hotspot Analysis"),
+        ("scr09_health_advisory.png", "Fig. 5.9", "Page 08 — Public Health Risk & WHO Compliance"),
+        ("scr10_research_reports.png", "Fig. 5.10", "Page 09 — Academic Research & Report Exports"),
+        ("scr11_system_diagnostics.png", "Fig. 5.11", "Page 10 — System Diagnostics & API Audit"),
     ]
-    for s_file, f_no, f_title in screen_specs:
-        add_figure(el, scr_dir, s_file, f_no, f_title, qstyles, width_cm=13.6)
+    if add_figure_pair is not None:
+        for i in range(0, len(screen_specs) - 1, 2):
+            a, b = screen_specs[i], screen_specs[i + 1]
+            add_figure_pair(el, scr_dir, a[0], a[1], a[2], scr_dir, b[0], b[1], b[2], qstyles, max_h_cm=5.9)
+        last = screen_specs[-1]
+        add_figure(el, scr_dir, last[0], last[1], last[2], qstyles, width_cm=9.5, max_h_cm=5.9)
+    else:
+        for s_file, f_no, f_title in screen_specs:
+            add_figure(el, scr_dir, s_file, f_no, f_title, qstyles, width_cm=13.0)
     el.append(PageBreak())
 
     # =========================================================================
@@ -433,31 +441,30 @@ def append_chapters_5_to_8_and_backmatter(
         [4.0 * cm, 2.7 * cm, 2.7 * cm, 2.7 * cm, 2.8 * cm],
         qstyles, font_pt=7.9,
     )
-    add_figure(
-        el, fig_dir, "fig1_live_station_profiles.png", "Fig. 6.1",
-        "Live OpenAQ v3 Daily Mean PM2.5 Trajectories (A) and Diurnal Boundary-Layer Cycle in IST Hours (B) Across Delhi, Lucknow and Hyderabad",
-        qstyles, width_cm=14.6,
-    )
-    add_figure(
-        el, fig_dir, "fig5_aqi_exceedance.png", "Fig. 6.2",
-        "Live CPCB AQI Category Distribution Share (A) and Percentage of Monitored Hours Breaching WHO (15 ug/m3) vs Indian NAAQS (60 ug/m3) (B)",
-        qstyles, width_cm=14.6,
-    )
-    add_figure(
-        el, fig_dir, "fig09_distribution_boxplot.png", "Fig. 6.3",
-        "Empirical PM2.5 Concentration Distributions, Kernel Density Profiles, and Interquartile Box Plots Across Monitored Indian Stations",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig10_acf.png", "Fig. 6.4",
-        "Autocorrelation Function (ACF) Profile Across Lags 1 to 72 Hours Demonstrating Strong 1-Hour Inertia and 24/48/72-Hour Diurnal Echoes",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig11_diurnal_weekly.png", "Fig. 6.5",
-        "Joint Diurnal Hour-of-Day and Day-of-Week PM2.5 Concentration Profiles Highlighting Morning Inversion and Nocturnal Accumulation Peaks",
-        qstyles, width_cm=14.4,
-    )
+    if add_figure_pair is not None:
+        add_figure_pair(
+            el,
+            fig_dir, "fig1_live_station_profiles.png", "Fig. 6.1", "Live OpenAQ v3 Daily Mean PM2.5 & Diurnal IST Profiles",
+            fig_dir, "fig5_aqi_exceedance.png", "Fig. 6.2", "Live CPCB AQI Shares & WHO / NAAQS Exceedance Rates",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure_pair(
+            el,
+            fig_dir, "fig09_distribution_boxplot.png", "Fig. 6.3", "Empirical PM2.5 Distributions & Box Plots",
+            fig_dir, "fig10_acf.png", "Fig. 6.4", "Autocorrelation Function (Lags 1–72h)",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure(
+            el, fig_dir, "fig11_diurnal_weekly.png", "Fig. 6.5",
+            "Joint Diurnal Hour-of-Day and Day-of-Week PM2.5 Concentration Profiles",
+            qstyles, width_cm=12.4, max_h_cm=5.4,
+        )
+    else:
+        add_figure(el, fig_dir, "fig1_live_station_profiles.png", "Fig. 6.1", "Live OpenAQ v3 Profiles", qstyles)
+        add_figure(el, fig_dir, "fig5_aqi_exceedance.png", "Fig. 6.2", "Live CPCB Exceedance", qstyles)
+        add_figure(el, fig_dir, "fig09_distribution_boxplot.png", "Fig. 6.3", "PM2.5 Box Plots", qstyles)
+        add_figure(el, fig_dir, "fig10_acf.png", "Fig. 6.4", "Autocorrelation Function", qstyles)
+        add_figure(el, fig_dir, "fig11_diurnal_weekly.png", "Fig. 6.5", "Diurnal & Weekly Profiles", qstyles)
     el.append(Paragraph(
         "As shown in Figure 6.1 (Panel B), all three Indian cities exhibit a pronounced bimodal diurnal waveform in Indian Standard Time "
         "(IST = UTC + 05:30). Concentrations peak between 07:00 and 10:00 IST (coinciding with morning rush-hour emissions injected "
@@ -497,26 +504,24 @@ def append_chapters_5_to_8_and_backmatter(
         [0.7 * cm, 2.8 * cm, 2.5 * cm, 1.1 * cm, 1.1 * cm, 1.1 * cm, 1.0 * cm, 1.1 * cm, 1.2 * cm, 1.0 * cm, 1.3 * cm],
         qstyles, font_pt=7.5,
     )
-    add_figure(
-        el, fig_dir, "fig2_model_benchmark.png", "Fig. 6.6",
-        "Held-Out Test Set MAE (A) and R2 Score (B) Across Traditional Machine Learning and PyTorch Deep Sequence Models",
-        qstyles, width_cm=14.6,
-    )
-    add_figure(
-        el, fig_dir, "fig20_dl_learning_curves.png", "Fig. 6.7",
-        "PyTorch Deep Sequence Architecture Training and Validation MSE Loss Convergence Curves Across Epochs (LSTM, GRU, TCN, Transformer)",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig21_bootstrap_ci.png", "Fig. 6.8",
-        "Non-Parametric Bootstrap 95% Confidence Intervals on Held-Out Test MAE Across All Evaluated Forecasting Models",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig25_accuracy_vs_cost.png", "Fig. 6.9",
-        "Pareto Frontier of Held-Out Test Forecasting Accuracy (MAE) Versus Computational Training Latency Across ML and PyTorch DL Families",
-        qstyles, width_cm=14.2,
-    )
+    if add_figure_pair is not None:
+        add_figure_pair(
+            el,
+            fig_dir, "fig2_model_benchmark.png", "Fig. 6.6", "Held-Out Test MAE & R2 Across ML and PyTorch DL",
+            fig_dir, "fig20_dl_learning_curves.png", "Fig. 6.7", "PyTorch DL Training & Validation MSE Loss Curves",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure_pair(
+            el,
+            fig_dir, "fig21_bootstrap_ci.png", "Fig. 6.8", "Bootstrap 95% Confidence Intervals on Test MAE",
+            fig_dir, "fig25_accuracy_vs_cost.png", "Fig. 6.9", "Accuracy (MAE) vs. Training Latency Pareto Frontier",
+            qstyles, max_h_cm=6.4,
+        )
+    else:
+        add_figure(el, fig_dir, "fig2_model_benchmark.png", "Fig. 6.6", "Test MAE & R2", qstyles)
+        add_figure(el, fig_dir, "fig20_dl_learning_curves.png", "Fig. 6.7", "DL Loss Curves", qstyles)
+        add_figure(el, fig_dir, "fig21_bootstrap_ci.png", "Fig. 6.8", "Bootstrap 95% CI", qstyles)
+        add_figure(el, fig_dir, "fig25_accuracy_vs_cost.png", "Fig. 6.9", "Accuracy vs Cost", qstyles)
     el.append(Paragraph(
         "Three scientific conclusions emerge from Table 6.4: (1) Every engineered ML and 1-step DL architecture reduces test MAE by "
         "61.7% to 69.5% relative to the 24-hour Seasonal Naive baseline (30.966 ug/m3), answering RQ2 affirmatively; (2) when tabular "
@@ -554,21 +559,22 @@ def append_chapters_5_to_8_and_backmatter(
         [0.7 * cm, 2.8 * cm, 1.9 * cm, 1.9 * cm, 1.2 * cm, 2.6 * cm, 3.8 * cm],
         qstyles, font_pt=7.9,
     )
-    add_figure(
-        el, fig_dir, "fig3_forecast_residuals.png", "Fig. 6.10",
-        "Held-Out Test Split Forecast vs. Actual Trajectory (A) and Residual Error Distribution Histogram with Bias Diagnostics (B)",
-        qstyles, width_cm=14.6,
-    )
-    add_figure(
-        el, fig_dir, "fig22_scatter_qq.png", "Fig. 6.11",
-        "Predicted vs. Observed Parity Scatter Plot (A) and Normal Quantile-Quantile (Q-Q) Residual Tail Audit (B) on Held-Out Test Data",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig18_horizon_degradation.png", "Fig. 6.12",
-        "Multi-Horizon Forecasting Skill Decay From h = 1 to h = 24 Hours Comparing Direct ML/DL Models Against Seasonal Naive Baselines",
-        qstyles, width_cm=14.4,
-    )
+    if add_figure_pair is not None:
+        add_figure_pair(
+            el,
+            fig_dir, "fig3_forecast_residuals.png", "Fig. 6.10", "Test Forecast Trajectory & Residual Histogram",
+            fig_dir, "fig22_scatter_qq.png", "Fig. 6.11", "Predicted vs. Observed Parity & Normal Q-Q Audit",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure(
+            el, fig_dir, "fig18_horizon_degradation.png", "Fig. 6.12",
+            "Multi-Horizon Forecasting Skill Decay From h = 1 to h = 24 Hours",
+            qstyles, width_cm=12.4, max_h_cm=5.4,
+        )
+    else:
+        add_figure(el, fig_dir, "fig3_forecast_residuals.png", "Fig. 6.10", "Test Forecast & Residuals", qstyles)
+        add_figure(el, fig_dir, "fig22_scatter_qq.png", "Fig. 6.11", "Parity & Q-Q Audit", qstyles)
+        add_figure(el, fig_dir, "fig18_horizon_degradation.png", "Fig. 6.12", "Horizon Skill Decay", qstyles)
     el.append(Paragraph(
         "Why does OLS Linear Regression (23.803 ug/m3 MAE, R2 = 0.854) outperform XGBoost (33.479 ug/m3 MAE, R2 = 0.714) by nearly "
         "10 ug/m3 on live Delhi R K Puram data? As proved mathematically in Section 3.5.2, decision tree ensembles partition the feature "
@@ -586,31 +592,30 @@ def append_chapters_5_to_8_and_backmatter(
         "5-repeat Permutation Importance were computed on the held-out test split (Figure 6.5 and Table 6.6).",
         qstyles["Body"],
     ))
-    add_figure(
-        el, fig_dir, "fig4_shap_importance.png", "Fig. 6.13",
-        "Top-10 Mean Absolute TreeSHAP Feature Attributions (ug/m3 Impact on Model Output) Across Held-Out Test Instances",
-        qstyles, width_cm=13.8,
-    )
-    add_figure(
-        el, fig_dir, "fig15_feature_correlation.png", "Fig. 6.14",
-        "Pairwise Pearson Correlation Matrix Across Engineered Autoregressive Lags, Shifted Rolling Moments, and Cyclical Diurnal Harmonics",
-        qstyles, width_cm=14.2,
-    )
-    add_figure(
-        el, fig_dir, "fig16_feature_importance_compare.png", "Fig. 6.15",
-        "Cross-Method Feature Attribution Concordance Comparing TreeSHAP, Standardized Ridge Coefficients, and Permutation Importance",
-        qstyles, width_cm=14.4,
-    )
-    add_figure(
-        el, fig_dir, "fig17_feature_ablation.png", "Fig. 6.16",
-        "Incremental Feature-Group Ablation Curve Showing Stepwise Test MAE Reduction From Calendar Only to the Full 34-Feature Matrix",
-        qstyles, width_cm=14.2,
-    )
-    add_figure(
-        el, fig_dir, "fig24_station_geography.png", "Fig. 6.17",
-        "Geographic Distribution and Regional Severity Classification Across Monitored Indian Air Quality Reference Nodes",
-        qstyles, width_cm=14.2,
-    )
+    if add_figure_pair is not None:
+        add_figure_pair(
+            el,
+            fig_dir, "fig4_shap_importance.png", "Fig. 6.13", "Top-10 Mean |SHAP| Feature Attributions",
+            fig_dir, "fig15_feature_correlation.png", "Fig. 6.14", "Pairwise Pearson Correlation Matrix",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure_pair(
+            el,
+            fig_dir, "fig16_feature_importance_compare.png", "Fig. 6.15", "Cross-Method Feature Importance Concordance",
+            fig_dir, "fig17_feature_ablation.png", "Fig. 6.16", "Incremental 34-Feature Ablation Curve",
+            qstyles, max_h_cm=6.4,
+        )
+        add_figure(
+            el, fig_dir, "fig24_station_geography.png", "Fig. 6.17",
+            "Geographic Distribution and Regional Severity Across Monitored Indian Nodes",
+            qstyles, width_cm=12.4, max_h_cm=5.4,
+        )
+    else:
+        add_figure(el, fig_dir, "fig4_shap_importance.png", "Fig. 6.13", "Mean |SHAP| Attributions", qstyles)
+        add_figure(el, fig_dir, "fig15_feature_correlation.png", "Fig. 6.14", "Feature Correlation", qstyles)
+        add_figure(el, fig_dir, "fig16_feature_importance_compare.png", "Fig. 6.15", "Importance Concordance", qstyles)
+        add_figure(el, fig_dir, "fig17_feature_ablation.png", "Fig. 6.16", "Feature Ablation", qstyles)
+        add_figure(el, fig_dir, "fig24_station_geography.png", "Fig. 6.17", "Station Geography", qstyles)
     add_table_block(
         el, "6.6", "Quantitative Top-10 Feature Attribution Comparison Across TreeSHAP, Standardized Ridge, and Permutation Importance",
         [
@@ -892,8 +897,8 @@ def append_chapters_5_to_8_and_backmatter(
          "First, .gitignore excludes binary .parquet and .pkl files, so Cloud containers booted empty; we created src/data/bootstrap.py (ensure_ready()) to sync st.secrets, auto-seed reference benchmarks, and train baseline models on startup. Second, Plotly 5.24+/6.x migrated px.scatter_map from Mapbox to MapLibre, where passing mapbox_style to update_layout raises ValueError; we updated map_scatter() to pass map_style='carto-darkmatter' natively to px.scatter_map."),
         ("Q14. Why did you choose Apache Parquet over SQLite or CSV for analytical time-series storage?",
          "Apache Parquet (via PyArrow with Snappy compression) is a columnar binary format that preserves exact UTC nanosecond timestamps, boolean imputation masks, and float64 precision while reducing disk footprint by 5x and reading 2,161-row datasets in <4 ms."),
-        ("Q15. How was the project workload divided among the group members?",
-         "Under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), Aryan Saini (2301315012, aaryanhitek277@gmail.com) built the OpenAQ v3 API client, ingestion, validation, cleaning, 34-feature engineering, Parquet storage, and Cloud bootstrap; Kawalpreet Kaur (2301315019, kirtisadana2005@gmail.com) built the CPCB/EPA AQI engines, naive baselines, and benchmarked all 6 ML and 4 PyTorch DL models; and Mihir Kumar (2301315022, mihirk240768singh@gmail.com) built the SHAP explainability module, 10-page Streamlit UI, MapLibre spatial analytics, automated IEEE/PDF/PPTX reporting, and 46-test QA suite."),
+        ("Q15. How was the project workload divided among the four group members?",
+         "Under the supervision of Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in), Aryan Saini (2301315012, aaryanhitek277@gmail.com) built the OpenAQ v3 API client, ingestion, validation, cleaning, Parquet storage, and Cloud bootstrap; Ayaan Ali (2301315013) built the CPCB/EPA AQI engines, 34-feature matrix, sequence builder, and naive baselines; Kawalpreet Kaur (2301315019, kirtisadana2005@gmail.com) built and benchmarked the 6 ML and 4 PyTorch DL models; and Mihir Kumar (2301315022, mihirk240768singh@gmail.com) built the SHAP explainability module, 10-page Streamlit UI, MapLibre spatial analytics, automated PDF/DOCX/PPTX reporting, and 46-test QA suite."),
         ("Q16. Why do you include three naive baselines (Persistence, Seasonal Naive 24h, Rolling Mean 24h) in your leaderboard?",
          "Following Hyndman and Athanasopoulos (2021), no machine learning or deep learning forecast is scientifically meaningful unless it demonstrably beats zero-parameter heuristics. Because urban PM2.5 has strong 1-hour autocorrelation and 24-hour diurnal periodicity, Persistence and 24-hour Seasonal Naive establish the true skill floor."),
         ("Q17. How does Histogram Gradient Boosting differ algorithmically from standard Gradient Boosting and XGBoost?",

@@ -121,7 +121,7 @@ def generate_markdown_report(
     md.append("# 🌬️ AeroSense AI — Research & Project Technical Report\n")
     md.append("- **Assigned Project Title**: Air Pollution Pattern Analysis and AQI Forecasting")
     md.append(f"- **Platform Title**: {settings.APP_TITLE}")
-    md.append("- **Project Team (Batch 2023–2027, Sem 7, CSE-DS)**: Aryan Saini (23030173 / 2301315012, aaryanhitek277@gmail.com), Kawalpreet Kaur (23030255 / 2301315019, kirtisadana2005@gmail.com), Mihir Kumar (23030268 / 2301315022, mihirk240768singh@gmail.com)")
+    md.append("- **Project Team (Batch 2023–2027, Sem 7, CSE-DS)**: Aryan Saini (23030173 / 2301315012), Ayaan Ali (23030175 / 2301315013), Kawalpreet Kaur (23030255 / 2301315019), Mihir Kumar (23030268 / 2301315022)")
     md.append("- **Faculty Assigned**: Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in)")
     md.append(f"- **Generated**: {now_str}")
     md.append(f"- **Target Station / Region**: `{location_name}` | **Dataset**: `{dataset_name}`")
@@ -447,7 +447,7 @@ def generate_pdf_report(
             "<b>Assigned Project Title</b>: Air Pollution Pattern Analysis and AQI Forecasting | "
             "<b>Faculty Guide</b>: Mr. Abhishek Kumar (QU0125261068, abhishekkumar.cse@quantumeducation.in)<br/>"
             "<b>Team (Batch 2023-2027, Sem 7, CSE-DS)</b>: Aryan Saini (23030173/2301315012), "
-            "Kawalpreet Kaur (23030255/2301315019), "
+            "Ayaan Ali (23030175/2301315013), Kawalpreet Kaur (23030255/2301315019), "
             "Mihir Kumar (23030268/2301315022)<br/>"
             f"<b>Location</b>: {location_name} | <b>Dataset</b>: {dataset_name} | "
             f"<b>Date</b>: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",

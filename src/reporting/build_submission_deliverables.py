@@ -43,9 +43,10 @@ REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Shared Team & Faculty Metadata
 TEAM_MEMBERS = [
-    ["Aryan Saini", "ID: 23030173 | Roll: 2301315012", "2023 - 2027 | Sem 7 | CSE-DS", "Data Engineering, OpenAQ v3 API, Feature Synthesis & Cloud Bootstrap"],
-    ["Kawalpreet Kaur", "ID: 23030255 | Roll: 2301315019", "2023 - 2027 | Sem 7 | CSE-DS", "CPCB/EPA AQI Engine, ML/DL Model Architectures & Benchmarking"],
-    ["Mihir Kumar", "ID: 23030268 | Roll: 2301315022", "2023 - 2027 | Sem 7 | CSE-DS", "SHAP Explainability, 10-Page Streamlit UI, Reporting & QA"],
+    ["Aryan Saini", "ID: 23030173 | Roll: 2301315012", "2023 - 2027 | Sem 7 | CSE-DS", "Data Engineering, OpenAQ v3 API & Parquet Pipeline"],
+    ["Ayaan Ali", "ID: 23030175 | Roll: 2301315013", "2023 - 2027 | Sem 7 | CSE-DS", "Feature Synthesis, CPCB/EPA AQI Engine & Baselines"],
+    ["Kawalpreet Kaur", "ID: 23030255 | Roll: 2301315019", "2023 - 2027 | Sem 7 | CSE-DS", "ML/DL Model Architectures, Training & Benchmarking"],
+    ["Mihir Kumar", "ID: 23030268 | Roll: 2301315022", "2023 - 2027 | Sem 7 | CSE-DS", "SHAP Explainability, 10-Page Streamlit UI & Reporting"],
 ]
 
 TEAM_EMAILS = {

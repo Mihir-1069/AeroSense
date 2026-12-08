@@ -55,6 +55,7 @@ class _QUReportDocTemplate(SimpleDocTemplate):
         self.tracker = tracker
 
     def afterFlowable(self, flowable) -> None:
+        flowable._rendered_pdf_page = self.page
         if isinstance(flowable, Paragraph):
             tag = getattr(flowable, "_qu_toc", None)
             if tag is not None:
@@ -112,58 +113,58 @@ def _qu_styles() -> dict[str, ParagraphStyle]:
             alignment=TA_CENTER, textColor=colors.black, spaceAfter=14, keepWithNext=True,
         ),
         "H1": ParagraphStyle(
-            "QUH1", fontName="Times-Bold", fontSize=14, leading=19,
-            alignment=TA_LEFT, textColor=colors.black, spaceBefore=12, spaceAfter=6,
+            "QUH1", fontName="Times-Bold", fontSize=12.5, leading=15.5,
+            alignment=TA_LEFT, textColor=colors.black, spaceBefore=6, spaceAfter=3,
             keepWithNext=True,
         ),
         "H2": ParagraphStyle(
-            "QUH2", fontName="Times-Bold", fontSize=12, leading=17,
-            alignment=TA_LEFT, textColor=colors.black, spaceBefore=10, spaceAfter=5,
+            "QUH2", fontName="Times-Bold", fontSize=11.0, leading=14.0,
+            alignment=TA_LEFT, textColor=colors.black, spaceBefore=5, spaceAfter=2,
             keepWithNext=True,
         ),
         "Body": ParagraphStyle(
-            "QUBody", fontName="Times-Roman", fontSize=12, leading=18,
-            alignment=TA_JUSTIFY, textColor=colors.black, firstLineIndent=24, spaceAfter=7,
+            "QUBody", fontName="Times-Roman", fontSize=10.2, leading=12.8,
+            alignment=TA_JUSTIFY, textColor=colors.black, firstLineIndent=16, spaceAfter=2.5,
         ),
         "BodyNoIndent": ParagraphStyle(
-            "QUBodyNoIndent", fontName="Times-Roman", fontSize=12, leading=18,
-            alignment=TA_JUSTIFY, textColor=colors.black, spaceAfter=7,
+            "QUBodyNoIndent", fontName="Times-Roman", fontSize=10.2, leading=12.8,
+            alignment=TA_JUSTIFY, textColor=colors.black, spaceAfter=2.5,
         ),
         "Bullet": ParagraphStyle(
-            "QUBullet", fontName="Times-Roman", fontSize=12, leading=18,
-            alignment=TA_JUSTIFY, textColor=colors.black, leftIndent=18, spaceAfter=5,
+            "QUBullet", fontName="Times-Roman", fontSize=10.0, leading=12.6,
+            alignment=TA_JUSTIFY, textColor=colors.black, leftIndent=14, spaceAfter=2.0,
         ),
         "Code": ParagraphStyle(
-            "QUCode", fontName="Courier", fontSize=8.4, leading=12.0,
+            "QUCode", fontName="Courier", fontSize=7.4, leading=9.6,
             alignment=TA_LEFT, textColor=colors.HexColor("#0F172A"),
-            backColor=colors.HexColor("#F8FAFC"), leftIndent=8, rightIndent=8,
-            spaceBefore=4, spaceAfter=8,
+            backColor=colors.HexColor("#F8FAFC"), leftIndent=5, rightIndent=5,
+            spaceBefore=2, spaceAfter=3.5,
         ),
         "Formula": ParagraphStyle(
-            "QUFormula", fontName="Times-Bold", fontSize=10.8, leading=15.5,
+            "QUFormula", fontName="Times-Bold", fontSize=9.8, leading=13.0,
             alignment=TA_CENTER, textColor=colors.black, backColor=colors.HexColor("#F1F5F9"),
-            spaceBefore=6, spaceAfter=8,
+            spaceBefore=3, spaceAfter=3.5,
         ),
         "Caption": ParagraphStyle(
-            "QUCaption", fontName="Times-Italic", fontSize=10.5, leading=14,
-            alignment=TA_CENTER, textColor=colors.black, spaceBefore=4, spaceAfter=10,
+            "QUCaption", fontName="Times-Italic", fontSize=8.8, leading=11.5,
+            alignment=TA_CENTER, textColor=colors.black, spaceBefore=2, spaceAfter=4,
         ),
         "TblTitle": ParagraphStyle(
-            "QUTblTitle", fontName="Times-Bold", fontSize=10.8, leading=14.5,
-            alignment=TA_CENTER, textColor=colors.black, spaceBefore=8, spaceAfter=4, keepWithNext=True,
+            "QUTblTitle", fontName="Times-Bold", fontSize=9.8, leading=12.5,
+            alignment=TA_CENTER, textColor=colors.black, spaceBefore=4, spaceAfter=2, keepWithNext=True,
         ),
         "Bib": ParagraphStyle(
-            "QUBib", fontName="Times-Roman", fontSize=11, leading=16,
-            alignment=TA_JUSTIFY, textColor=colors.black, leftIndent=24, firstLineIndent=-24, spaceAfter=6,
+            "QUBib", fontName="Times-Roman", fontSize=9.2, leading=11.8,
+            alignment=TA_JUSTIFY, textColor=colors.black, leftIndent=18, firstLineIndent=-18, spaceAfter=2.2,
         ),
     }
 
 
-def _qu_table(data: List[List[str]], col_widths: List[float], font_pt: float = 9.0) -> Table:
+def _qu_table(data: List[List[str]], col_widths: List[float], font_pt: float = 9.0, pad_v: float = 1.4) -> Table:
     """Create a bordered formal academic table safely constrained within 14.9 cm width."""
-    h_st = ParagraphStyle("QUTH", fontName="Times-Bold", fontSize=font_pt, leading=font_pt + 2.8, alignment=TA_CENTER)
-    c_st_l = ParagraphStyle("QUTCL", fontName="Times-Roman", fontSize=font_pt, leading=font_pt + 2.8, alignment=TA_LEFT)
-    c_st_c = ParagraphStyle("QUTCC", fontName="Times-Roman", fontSize=font_pt, leading=font_pt + 2.8, alignment=TA_CENTER)
+    h_st = ParagraphStyle("QUTH", fontName="Times-Bold", fontSize=font_pt, leading=font_pt + 2.4, alignment=TA_CENTER)
+    c_st_l = ParagraphStyle("QUTCL", fontName="Times-Roman", fontSize=font_pt, leading=font_pt + 2.4, alignment=TA_LEFT)
+    c_st_c = ParagraphStyle("QUTCC", fontName="Times-Roman", fontSize=font_pt, leading=font_pt + 2.4, alignment=TA_CENTER)
     headers = [str(h).strip().lower() for h in data[0]] if data else []
     center_cols = {
         idx for idx, h in enumerate(headers)
@@ -184,15 +185,15 @@ def _qu_table(data: List[List[str]], col_widths: List[float], font_pt: float = 9
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E2E8F0")),
         ("GRID", (0, 0), (-1, -1), 0.6, colors.black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
+        ("TOPPADDING", (0, 0), (-1, -1), pad_v),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), pad_v),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.0),
     ]))
     return t
 
 
-def _add_qu_figure(el: list, fig_dir: Path, fig_name: str, fig_no: str, title: str, styles: dict, width_cm: float = 14.5) -> None:
+def _add_qu_figure(el: list, fig_dir: Path, fig_name: str, fig_no: str, title: str, styles: dict, width_cm: float = 13.5, max_h_cm: float = 9.0) -> None:
     p = fig_dir / fig_name
     if not p.exists():
         return
@@ -200,7 +201,7 @@ def _add_qu_figure(el: list, fig_dir: Path, fig_name: str, fig_no: str, title: s
         w, h = im.size
     aspect = h / float(w)
     w_pts = min(width_cm * cm, PRINT_W)
-    h_pts = min(w_pts * aspect, 19.0 * cm)
+    h_pts = min(w_pts * aspect, max_h_cm * cm)
     if h_pts < w_pts * aspect:
         w_pts = h_pts / aspect
     img = Image(str(p), width=w_pts, height=h_pts)
@@ -210,11 +211,63 @@ def _add_qu_figure(el: list, fig_dir: Path, fig_name: str, fig_no: str, title: s
     except ValueError:
         rel_fig = f"figures/{fig_name}"
     img._qu_md_fig = (rel_fig, fig_no, title)
-    el.append(Spacer(1, 6))
+    el.append(Spacer(1, 3))
     el.append(img)
     cap = Paragraph(f"<b>{html.escape(fig_no)}</b>  {html.escape(title)}", styles["Caption"])
     cap._qu_fig = (fig_no, title)
     el.append(cap)
+
+
+def _add_qu_figure_pair(
+    el: list,
+    dir_a: Path, fn_a: str, no_a: str, title_a: str,
+    dir_b: Path, fn_b: str, no_b: str, title_b: str,
+    styles: dict,
+    max_h_cm: float = 7.4,
+) -> None:
+    """Render two figures side-by-side within 14.9 cm width and register both in LOF."""
+    pa, pb = dir_a / fn_a, dir_b / fn_b
+    if not pa.exists() or not pb.exists():
+        _add_qu_figure(el, dir_a, fn_a, no_a, title_a, styles)
+        _add_qu_figure(el, dir_b, fn_b, no_b, title_b, styles)
+        return
+
+    def _fit_cell(p: Path) -> Image:
+        with PILImage.open(p) as im:
+            w, h = im.size
+        aspect = h / float(w)
+        w_pts = 7.2 * cm
+        h_pts = min(w_pts * aspect, max_h_cm * cm)
+        if h_pts < w_pts * aspect:
+            w_pts = h_pts / aspect
+        img = Image(str(p), width=w_pts, height=h_pts)
+        img.hAlign = "CENTER"
+        return img
+
+    cap_st = ParagraphStyle("QUPairCap", fontName="Times-Italic", fontSize=8.4, leading=10.8, alignment=TA_CENTER)
+    ca = Paragraph(f"<b>{html.escape(no_a)}</b>  {html.escape(title_a)}", cap_st)
+    ca._qu_fig = (no_a, title_a)
+    cb = Paragraph(f"<b>{html.escape(no_b)}</b>  {html.escape(title_b)}", cap_st)
+    cb._qu_fig = (no_b, title_b)
+
+    pair_tbl = Table(
+        [[_fit_cell(pa), _fit_cell(pb)], [ca, cb]],
+        colWidths=[7.45 * cm, 7.45 * cm],
+    )
+    pair_tbl.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 2),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("LEFTPADDING", (0, 0), (-1, -1), 3),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    pair_tbl._qu_pair_md = [
+        (pa.relative_to(settings.REPORTS_DIR).as_posix() if pa.is_relative_to(settings.REPORTS_DIR) else f"figures/{fn_a}", no_a, title_a),
+        (pb.relative_to(settings.REPORTS_DIR).as_posix() if pb.is_relative_to(settings.REPORTS_DIR) else f"figures/{fn_b}", no_b, title_b),
+    ]
+    el.append(Spacer(1, 3))
+    el.append(pair_tbl)
+    el.append(Spacer(1, 4))
 
 
 def _add_qu_table_block(el: list, tbl_no: str, title: str, data: List[List[str]], col_widths: List[float], styles: dict, font_pt: float = 8.6) -> None:
@@ -327,6 +380,11 @@ def _story_to_markdown(el: list, team_members: list, meta: dict) -> str:
             else:
                 md_lines.extend([txt, ""])
         elif isinstance(item, Table):
+            pair_md = getattr(item, "_qu_pair_md", None)
+            if pair_md is not None:
+                for f_rel, f_no, f_title in pair_md:
+                    md_lines.extend([f"![{f_no}: {f_title}]({f_rel})", f"*{f_no}: {f_title}*", ""])
+                continue
             raw_tbl = getattr(item, "_qu_raw_data", None)
             if raw_tbl is not None:
                 t_no, t_title, data = raw_tbl
@@ -395,8 +453,8 @@ def build_detailed_project_report(
             pagesize=A4,
             leftMargin=4.0 * cm,
             rightMargin=2.0 * cm,
-            topMargin=3.0 * cm,
-            bottomMargin=3.0 * cm,
+            topMargin=1.8 * cm,
+            bottomMargin=1.8 * cm,
         )
         el: list = []
 
@@ -434,7 +492,7 @@ def build_detailed_project_report(
         el.append(Spacer(1, 0.2 * inch))
         el.append(Paragraph(
             "This is to certify that the project report entitled <b>“Air Pollution Pattern Analysis and AQI Forecasting”</b> "
-            "being submitted by <b>Aryan Saini (Roll No. 2301315012), Kawalpreet Kaur "
+            "being submitted by <b>Aryan Saini (Roll No. 2301315012), Ayaan Ali (Roll No. 2301315013), Kawalpreet Kaur "
             "(Roll No. 2301315019), and Mihir Kumar (Roll No. 2301315022)</b> in partial fulfillment for the award of the Degree "
             "of Bachelor of Technology in Computer Science and Engineering with specialization in Data Science from Computer Science "
             "and Engineering department is a record of bonafide work carried out by them under my guidance and supervision.",
@@ -471,6 +529,7 @@ def build_detailed_project_report(
         decl_tbl = [
             ["Student Name", "Student ID", "Roll No.", "Signature"],
             ["Aryan Saini", "23030173", "2301315012", ""],
+            ["Ayaan Ali", "23030175", "2301315013", ""],
             ["Kawalpreet Kaur", "23030255", "2301315019", ""],
             ["Mihir Kumar", "23030268", "2301315022", ""],
         ]
@@ -509,16 +568,13 @@ def build_detailed_project_report(
         toc_rows = [["Section / Chapter Title", "Page"]]
         if prev_tracker.get("toc"):
             for kind, lbl, pno in prev_tracker["toc"]:
-                if kind == "section":
-                    prefix = "    "
-                elif kind == "subsection":
-                    prefix = "        "
-                else:
-                    prefix = ""
+                if kind == "subsection":
+                    continue
+                prefix = "    " if kind == "section" else ""
                 toc_rows.append([f"{prefix}{lbl}", pno])
         else:
             toc_rows.append(["Populating dynamically on pass 2...", "i"])
-        el.append(_qu_table(toc_rows, [12.9 * cm, 2.0 * cm], font_pt=9.2))
+        el.append(_qu_table(toc_rows, [12.9 * cm, 2.0 * cm], font_pt=6.7, pad_v=0.8))
         el.append(PageBreak())
 
         # ROMAN v — LIST OF TABLES
@@ -529,7 +585,7 @@ def build_detailed_project_report(
                 lot_rows.append([t_no, t_title, pno])
         else:
             lot_rows.append(["1.1", "Pending pass 2 page resolution", "1"])
-        el.append(_qu_table(lot_rows, [2.2 * cm, 10.7 * cm, 2.0 * cm], font_pt=9.2))
+        el.append(_qu_table(lot_rows, [2.2 * cm, 10.7 * cm, 2.0 * cm], font_pt=7.3, pad_v=1.3))
         el.append(PageBreak())
 
         # ROMAN vi — LIST OF FIGURES
@@ -540,7 +596,7 @@ def build_detailed_project_report(
                 lof_rows.append([f_no, f_title, pno])
         else:
             lof_rows.append(["Fig. 4.1", "Pending pass 2 page resolution", "1"])
-        el.append(_qu_table(lof_rows, [2.4 * cm, 10.5 * cm, 2.0 * cm], font_pt=9.2))
+        el.append(_qu_table(lof_rows, [2.4 * cm, 10.5 * cm, 2.0 * cm], font_pt=7.3, pad_v=1.3))
         el.append(PageBreak())
 
         # ROMAN vii — LIST OF ABBREVIATIONS AND SYMBOLS
@@ -618,6 +674,7 @@ def build_detailed_project_report(
             add_table_block=_add_qu_table_block,
             add_figure=_add_qu_figure,
             code_block=_add_code_block,
+            add_figure_pair=_add_qu_figure_pair,
         )
 
         # APPEND CHAPTERS 5 TO 8, REFERENCES, AND APPENDICES
@@ -634,6 +691,7 @@ def build_detailed_project_report(
             add_table_block=_add_qu_table_block,
             add_figure=_add_qu_figure,
             code_block=_add_code_block,
+            add_figure_pair=_add_qu_figure_pair,
         )
 
         final_story = list(el)
@@ -648,4 +706,7 @@ def build_detailed_project_report(
     md_path.write_text(full_md, encoding="utf-8")
     docs_md_path.parent.mkdir(parents=True, exist_ok=True)
     docs_md_path.write_text(full_md, encoding="utf-8")
+
+    from src.reporting.docx_builder import build_final_report_docx
+    build_final_report_docx(final_story, reports_dir / "AeroSense_Final_Project_Report.docx")
     return pdf_path, md_path

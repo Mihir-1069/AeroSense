@@ -603,14 +603,203 @@ def markdown_to_docx(md_path: Path, docx_path: Path) -> Path:
     return docx_path
 
 
+def build_final_report_docx(story_items: list, docx_path: Path) -> Path:
+    """Build exact 50-page page-synchronized Word (.docx) from the compiled ReportLab story."""
+    doc = Document()
+    sec = doc.sections[0]
+    sec.page_width = Cm(21.0)
+    sec.page_height = Cm(29.7)
+    sec.left_margin = Cm(3.5)
+    sec.right_margin = Cm(1.8)
+    sec.top_margin = Cm(1.7)
+    sec.bottom_margin = Cm(1.7)
+
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(9.8)
+
+    from reportlab.platypus import Image as RLImage, Paragraph as RLParagraph, Table as RLTable
+
+    def _clean_html(txt: str) -> str:
+        txt = txt.replace("<br/>", "\n").replace("&nbsp;", " ")
+        txt = txt.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+        return re.sub(r"<[^>]+>", "", txt)
+
+    current_page = 1
+    for item in story_items:
+        pg = getattr(item, "_rendered_pdf_page", None)
+        if pg is not None and pg > current_page:
+            while current_page < pg:
+                doc.add_page_break()
+                current_page += 1
+
+        if isinstance(item, RLParagraph):
+            sname = item.style.name
+            raw_code = getattr(item, "_qu_raw_code", None)
+            if raw_code is not None:
+                pc = doc.add_paragraph()
+                pc.paragraph_format.left_indent = Cm(0.4)
+                pc.paragraph_format.space_before = Pt(2)
+                pc.paragraph_format.space_after = Pt(3)
+                pc.paragraph_format.line_spacing = 1.05
+                rc = pc.add_run("\n".join(raw_code))
+                rc.font.name = "Consolas"
+                rc.font.size = Pt(7.5)
+                continue
+
+            txt = _clean_html(item.text).strip()
+            if not txt:
+                continue
+
+            p = doc.add_paragraph()
+            p.paragraph_format.line_spacing = 1.12
+            if sname in ("QUTitleMain", "QUCoverCenter", "QUCoverBold", "QUFrontTitle", "QUChapterLabel", "QUChapterTitle"):
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_after = Pt(4)
+                r = p.add_run(txt)
+                r.bold = sname in ("QUTitleMain", "QUCoverBold", "QUFrontTitle", "QUChapterLabel", "QUChapterTitle")
+                if sname == "QUTitleMain":
+                    r.font.size = Pt(16)
+                elif sname in ("QUFrontTitle", "QUChapterTitle"):
+                    r.font.size = Pt(14)
+                elif sname == "QUChapterLabel":
+                    r.font.size = Pt(13)
+                else:
+                    r.font.size = Pt(11)
+            elif sname == "QUH1":
+                p.paragraph_format.space_before = Pt(5)
+                p.paragraph_format.space_after = Pt(2)
+                p.paragraph_format.keep_with_next = True
+                r = p.add_run(txt)
+                r.bold = True
+                r.font.size = Pt(11.5)
+            elif sname == "QUH2":
+                p.paragraph_format.space_before = Pt(4)
+                p.paragraph_format.space_after = Pt(1.5)
+                p.paragraph_format.keep_with_next = True
+                r = p.add_run(txt)
+                r.bold = True
+                r.font.size = Pt(10.5)
+            elif sname == "QUFormula":
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_before = Pt(2)
+                p.paragraph_format.space_after = Pt(3)
+                r = p.add_run(txt)
+                r.bold = True
+                r.font.size = Pt(9.2)
+            elif sname in ("QUCaption", "QUTblTitle"):
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_after = Pt(2.5)
+                r = p.add_run(txt)
+                r.italic = (sname == "QUCaption")
+                r.bold = (sname == "QUTblTitle")
+                r.font.size = Pt(8.8)
+            elif sname == "QUBib":
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                p.paragraph_format.left_indent = Cm(0.6)
+                p.paragraph_format.first_line_indent = Cm(-0.6)
+                p.paragraph_format.space_after = Pt(1.5)
+                r = p.add_run(txt)
+                r.font.size = Pt(8.8)
+            elif sname == "QUBullet":
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                p.paragraph_format.left_indent = Cm(0.5)
+                p.paragraph_format.space_after = Pt(2)
+                r = p.add_run(txt)
+                r.font.size = Pt(9.6)
+            else:
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                if sname == "QUBody":
+                    p.paragraph_format.first_line_indent = Cm(0.5)
+                p.paragraph_format.space_after = Pt(2.5)
+                r = p.add_run(txt)
+                r.font.size = Pt(9.8)
+
+        elif isinstance(item, RLImage):
+            img_path = Path(str(item.filename))
+            if img_path.exists():
+                pi = doc.add_paragraph()
+                pi.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                pi.paragraph_format.space_after = Pt(2)
+                w_cm = min(13.2, (item.drawWidth / 28.3464567))
+                pi.add_run().add_picture(str(img_path), width=Cm(w_cm))
+
+        elif isinstance(item, RLTable):
+            pair_md = getattr(item, "_qu_pair_md", None)
+            if pair_md is not None:
+                pt = doc.add_table(rows=2, cols=2)
+                pt.alignment = WD_TABLE_ALIGNMENT.CENTER
+                _remove_table_borders(pt)
+                for c_idx, (rel_p, f_no, f_title) in enumerate(pair_md[:2]):
+                    img_p = settings.REPORTS_DIR / rel_p
+                    c_img = pt.cell(0, c_idx)
+                    c_img.width = Cm(7.4)
+                    _set_cell_margins(c_img, top=15, bottom=15, left=25, right=25)
+                    p_im = c_img.paragraphs[0]
+                    p_im.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    if img_p.exists():
+                        p_im.add_run().add_picture(str(img_p), width=Cm(7.0))
+                    c_cap = pt.cell(1, c_idx)
+                    c_cap.width = Cm(7.4)
+                    _set_cell_margins(c_cap, top=10, bottom=20, left=25, right=25)
+                    p_cp = c_cap.paragraphs[0]
+                    p_cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    rc = p_cp.add_run(f"{f_no}  {f_title}")
+                    rc.italic = True
+                    rc.font.size = Pt(8.0)
+                continue
+
+            raw_tbl = getattr(item, "_qu_raw_data", None)
+            if raw_tbl is not None:
+                _, _, data = raw_tbl
+                if not data:
+                    continue
+                ncols = max(len(r) for r in data)
+                t = doc.add_table(rows=len(data), cols=ncols)
+                t.alignment = WD_TABLE_ALIGNMENT.CENTER
+                _style_grid_table(t)
+                for r_i, row in enumerate(data):
+                    for c_i in range(ncols):
+                        val = str(row[c_i]) if c_i < len(row) else ""
+                        cell = t.cell(r_i, c_i)
+                        _set_cell_margins(cell, top=18, bottom=18, left=35, right=35)
+                        if r_i == 0:
+                            _shade_cell(cell, "E2E8F0")
+                        cp = cell.paragraphs[0]
+                        cp.alignment = WD_ALIGN_PARAGRAPH.CENTER if r_i == 0 else WD_ALIGN_PARAGRAPH.LEFT
+                        cp.paragraph_format.line_spacing = 1.05
+                        run = cp.add_run(val)
+                        run.font.size = Pt(7.6 if len(data) > 14 else 8.2)
+                        run.bold = (r_i == 0)
+            else:
+                # Signature / Declaration borderless layout tables
+                rows_raw = getattr(item, "_cellvalues", [])
+                if rows_raw:
+                    ncols = max(len(r) for r in rows_raw)
+                    t = doc.add_table(rows=len(rows_raw), cols=ncols)
+                    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+                    _remove_table_borders(t)
+                    for r_i, row in enumerate(rows_raw):
+                        for c_i in range(ncols):
+                            cell = t.cell(r_i, c_i)
+                            val = row[c_i]
+                            txt = _clean_html(val.text) if hasattr(val, "text") else str(val)
+                            cp = cell.paragraphs[0]
+                            cp.alignment = WD_ALIGN_PARAGRAPH.RIGHT if (c_i == ncols - 1 and ncols == 2) else WD_ALIGN_PARAGRAPH.LEFT
+                            run = cp.add_run(txt)
+                            run.font.size = Pt(10.0)
+
+    doc.save(str(docx_path))
+    return docx_path
+
+
 def build_all_docx() -> list[Path]:
     """Generate Word .docx versions of Research Paper, Final Project Report, and Synopsis."""
+    from src.reporting.build_submission_deliverables import build_project_report
+    build_project_report()
     paths = [
         build_ieee_research_paper_docx(),
-        markdown_to_docx(
-            settings.REPORTS_DIR / "AeroSense_Final_Project_Report.md",
-            settings.REPORTS_DIR / "AeroSense_Final_Project_Report.docx",
-        ),
+        settings.REPORTS_DIR / "AeroSense_Final_Project_Report.docx",
         markdown_to_docx(
             settings.REPORTS_DIR / "AeroSense_Project_Synopsis.md",
             settings.REPORTS_DIR / "AeroSense_Project_Synopsis.docx",
