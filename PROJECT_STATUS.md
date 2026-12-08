@@ -21,4 +21,4 @@
 - [x] **Academic Reporting Engine**: `src/reporting/report_generator.py` (Markdown, HTML, ReportLab PDF, ZIP bundle)
 - [x] **10-Page Streamlit Application**: `app.py` + `pages/01` through `pages/10`
 - [x] **Automated Testing**: `tests/` (46/46 tests passing via `pytest`, including Streamlit Cloud bootstrap, `map_scatter`, and AppTest smoke checks)
-- [x] **Documentation**: `README.md`, `docs/ARCHITECTURE.md`, `docs/METHODOLOGY.md`, `docs/BTECH_PROJECT_REPORT.md`
+- [x] **Documentation**: `README.md`, `docs/ARCHITECTURE.md`, `docs/METHODOLOGY.md`, `docs/BTECH_PROJECT_REPORT.md`, `docs/COMPLETE_PROJECT_GUIDE.md`

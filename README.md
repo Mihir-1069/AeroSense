@@ -62,7 +62,7 @@ AeroSense/
 ├── models/                                # ml/*.pkl, dl/*.pt
 ├── experiments/results/                   # Saved benchmark metrics (ml_benchmark_results.csv)
 ├── tests/                                 # Pytest suite (AQI, features, validation, ML/DL, API, XAI, PDF)
-└── docs/                                  # ARCHITECTURE.md, METHODOLOGY.md, BTECH_PROJECT_REPORT.md
+└── docs/                                  # ARCHITECTURE.md, METHODOLOGY.md, BTECH_PROJECT_REPORT.md, COMPLETE_PROJECT_GUIDE.md
 ```
 
 ---
@@ -120,10 +120,7 @@ python -m pytest tests/ -v
 
 ---
 
-## 📁 Academic Deliverables (`reports/`)
-All submission-ready project artifacts are populated with the official team & faculty metadata in [reports/](reports/):
-
-### 👨‍🎓 Project Team & Faculty Guide
+## 👨‍🎓 Project Team & Faculty Guide
 - **Project Title:** Air Pollution Pattern Analysis and AQI Forecasting *(AeroSense AI)*
 - **Institution:** Department of Computer Science & Engineering, Quantum School of Technology, Quantum University, Roorkee - 247167
 - **Batch / Current Semester / Branch:** `2023 - 2027` | Semester `7` | `CSE-DS`
@@ -135,12 +132,10 @@ All submission-ready project artifacts are populated with the official team & fa
 | 2023 - 2027 | 23030255 | **Kawalpreet Kaur** | 7 | CSE-DS | 2301315019 | `kirtisadana2005@gmail.com` | CPCB/EPA AQI Engine, ML/DL Model Architectures & Benchmarking |
 | 2023 - 2027 | 23030268 | **Mihir Kumar** | 7 | CSE-DS | 2301315022 | `mihirk240768singh@gmail.com` | SHAP Explainability, 10-Page Streamlit UI, Reporting & QA |
 
-- **Project Synopsis**: [AeroSense_Project_Synopsis.pdf](reports/AeroSense_Project_Synopsis.pdf) | [Markdown](reports/AeroSense_Project_Synopsis.md)
-- **Presentation Deck (16 Slides)**: [AeroSense_Presentation.pptx](reports/AeroSense_Presentation.pptx)
-- **IEEE-Format Research Paper**: [AeroSense_Research_Paper.pdf](reports/AeroSense_Research_Paper.pdf) | [Markdown](reports/AeroSense_Research_Paper.md)
-- **Final-Year B.Tech Project Report (Quantum University Format)**: [AeroSense_Final_Project_Report.pdf](reports/AeroSense_Final_Project_Report.pdf) | [Air_Pollution_Pattern_Analysis_and_AQI_Forecasting.pdf](reports/Air_Pollution_Pattern_Analysis_and_AQI_Forecasting.pdf) | [Markdown](reports/AeroSense_Final_Project_Report.md)
+> *Note:* On-demand Markdown, HTML, PDF, and ZIP technical analysis reports can be generated and downloaded directly inside the **📄 Research Reports** page (`pages/09_Research_Reports.py`, exported to `data/exports/`).
 
 ## 📚 Documentation
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Mathematical & Modeling Methodology](docs/METHODOLOGY.md)
 - [B.Tech Final-Year Project Report & Viva Guide](docs/BTECH_PROJECT_REPORT.md)
+- [Complete Project Guide (What, Why & How)](docs/COMPLETE_PROJECT_GUIDE.md)

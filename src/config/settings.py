@@ -31,7 +31,6 @@ CDSAPI_URL: str = os.getenv("CDSAPI_URL", "https://cds.climate.copernicus.eu/api
 DATA_DIR:    Path = PROJECT_ROOT / os.getenv("DATA_DIR",    "data")
 MODELS_DIR:  Path = PROJECT_ROOT / os.getenv("MODELS_DIR",  "models")
 LOGS_DIR:    Path = PROJECT_ROOT / os.getenv("LOGS_DIR",    "logs")
-REPORTS_DIR: Path = PROJECT_ROOT / os.getenv("REPORTS_DIR", "reports")
 
 RAW_DIR       = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
@@ -44,7 +43,7 @@ DL_MODELS_DIR = MODELS_DIR / "dl"
 
 # Ensure directories exist at import time
 for _d in [RAW_DIR, PROCESSED_DIR, FEATURES_DIR, EXPORTS_DIR, METADATA_DIR,
-           ML_MODELS_DIR, DL_MODELS_DIR, LOGS_DIR, REPORTS_DIR]:
+           ML_MODELS_DIR, DL_MODELS_DIR, LOGS_DIR]:
     _d.mkdir(parents=True, exist_ok=True)
 
 # Application

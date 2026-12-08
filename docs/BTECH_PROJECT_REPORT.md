@@ -547,7 +547,7 @@ AeroSense AI is engineered as a six-layer modular software system separating con
 | 4. ML / DL Modeling | src/ml/baselines.py & train.py | evaluate_baselines, train_models, predict | 3 naive baselines + 6 ML pipelines with 70/15/15 split |
 | 4. ML / DL Modeling | src/dl/models.py & trainer.py | LSTM/GRU/TCN/TransformerForecaster, train_dl_model | 4 PyTorch sequence models, AdamW, early stop & checkpointing |
 | 5. XAI & Reporting | src/explainability/feature_importance.py | get_feature_importance, shap_values, residual_analysis | Pipeline-aware Tree/Linear SHAP, permutation & error stats |
-| 5. XAI & Reporting | src/reporting/*.py | build_detailed_project_report, build_synopsis | Automated QU Report, IEEE Paper, Synopsis, PPTX & ZIP |
+| 5. XAI & Reporting | src/reporting/report_generator.py | generate_markdown_report, generate_pdf_report, create_export_archive | Automated Technical Reports (MD, HTML, PDF & ZIP) |
 | 6. Presentation & QA | app.py, pages/01..10, src/visualization/ | apply_theme, map_scatter, forecast_chart | 11-entrypoint Streamlit dark UI, MapLibre & 46 Pytest cases |
 
 
@@ -1243,9 +1243,8 @@ cp .env.example .env   # Set OPENAQ_API_KEY=your_64_char_hex_key
 # On Streamlit Community Cloud -> App Settings -> Secrets:
 # OPENAQ_API_KEY = "your_64_char_hex_key"
 
-# 3. Run the 46-test automated verification suite & rebuild academic deliverables
+# 3. Run the 46-test automated verification suite
 python -m pytest tests/ -v
-python -m src.reporting.build_submission_deliverables
 
 # 4. Launch the 10-page interactive Streamlit platform (entrypoint: app.py)
 python -m streamlit run app.py --server.port 8501
@@ -1330,21 +1329,15 @@ Recurrent networks (LSTM, GRU) and deep attention stacks experience occasional s
 
 In src/data/cleaning.py (normalise_units), gaseous readings reported in ppm or ppb are converted to standard mass concentration (ug/m3, or mg/m3 for CO) using the ideal gas molar volume at 25 C and 1 atm (24.45 L/mol) and each species' molecular weight (NO2: 46.01, SO2: 64.07, CO: 28.01, O3: 48.00 g/mol).
 
-**Q20. How is the two-pass Table of Contents, List of Tables, and List of Figures generated in your ReportLab PDF builder?**
 
-In src/reporting/detailed_project_report.py, custom DocTemplate subclass _QUReportDocTemplate intercepts every rendered Paragraph inside afterFlowable(). Pass 1 records exact Roman (i..viii) and Arabic (1..N) page numbers for every chapter, section, subsection, table, and figure into a tracker dictionary, and Pass 2 injects those exact page numbers into the front-matter tables.
+### Appendix C: Project Documentation & Verification Checklist
 
+**Table C.1: Core Repository Documentation and Verification Status**
 
-### Appendix C: Complete Deliverables and Verification Checklist
-
-**Table C.1: Final B.Tech Project Submission Deliverables and Verification Status**
-
-| Deliverable Artifact | Repository Path | Format & Scope | Verification Status |
+| Artifact | Repository Path | Format & Scope | Verification Status |
 | :--- | :--- | :--- | :--- |
-| Official B.Tech Project Report (PDF) | reports/AeroSense_Final_Project_Report.pdf | Quantum University A4 format, Chapters 1–8 + Appendices | Verified & Generated |
-| Title-Named Soft-Copy Report (PDF) | reports/Air_Pollution_Pattern_Analysis_and_AQI_Forecasting.pdf | Exact soft-copy clone named per QU guideline | Verified & Generated |
-| Exhaustive Project Report (Markdown) | reports/AeroSense_Final_Project_Report.md & docs/BTECH_PROJECT_REPORT.md | Complete full-text Markdown mirror of all chapters & tables | Verified & Generated |
-| Project Synopsis (PDF & Markdown) | reports/AeroSense_Project_Synopsis.pdf & .md | QU Synopsis with >2,200-word Introduction & 25 IEEE refs | Verified & Generated |
-| IEEE Research Paper (PDF & Markdown) | reports/AeroSense_Research_Paper.pdf & .md | Two-column / structured academic paper with 5 figures | Verified & Generated |
-| Defense Presentation (16 Slides) | reports/AeroSense_Presentation.pptx | Widescreen 16:9 PowerPoint deck with embedded 300-DPI charts | Verified & Generated |
+| Exhaustive Project Documentation | docs/BTECH_PROJECT_REPORT.md | Complete full-text Markdown engineering & viva guide | Verified |
+| Complete Project Guide | docs/COMPLETE_PROJECT_GUIDE.md | End-to-end What, Why & How explanation & benchmarks | Verified |
+| System Architecture & Methodology | docs/ARCHITECTURE.md & docs/METHODOLOGY.md | Layered architecture specs & AQI/ML/DL equations | Verified |
+| Interactive Report Exporter | src/reporting/report_generator.py & pages/09_Research_Reports.py | On-demand Markdown, HTML, PDF & ZIP bundles in data/exports/ | Verified |
 | Automated Pytest & AppTest Suite | tests/ (9 test modules, 46 test cases) | Unit, integration, Cloud bootstrap, MapLibre & 11-page UI tests | 46 / 46 PASSING |
