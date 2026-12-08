@@ -128,8 +128,9 @@ python -m pytest tests/ -v
 
 | Batch | Student ID | Name | Current Sem. | Branch | Roll No. | Email | Primary Engineering Ownership |
 | :---: | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
-| 2023 - 2027 | 23030173 | **Aryan Saini** | 7 | CSE-DS | 2301315012 | `aaryanhitek277@gmail.com` | Data Engineering, OpenAQ v3 API, Feature Synthesis & Cloud Bootstrap |
-| 2023 - 2027 | 23030255 | **Kawalpreet Kaur** | 7 | CSE-DS | 2301315019 | `kirtisadana2005@gmail.com` | CPCB/EPA AQI Engine, ML/DL Model Architectures & Benchmarking |
+| 2023 - 2027 | 23030173 | **Aryan Saini** | 7 | CSE-DS | 2301315012 | `aaryanhitek277@gmail.com` | Data Engineering, OpenAQ v3 API, Parquet & Cloud Bootstrap |
+| 2023 - 2027 | 23030175 | **Ayaan Ali** | 7 | CSE-DS | 2301315013 | — | Feature Synthesis, CPCB/EPA AQI Engine & Naive Baselines |
+| 2023 - 2027 | 23030255 | **Kawalpreet Kaur** | 7 | CSE-DS | 2301315019 | `kirtisadana2005@gmail.com` | ML/DL Model Architectures, Training & Benchmarking |
 | 2023 - 2027 | 23030268 | **Mihir Kumar** | 7 | CSE-DS | 2301315022 | `mihirk240768singh@gmail.com` | SHAP Explainability, 10-Page Streamlit UI, Reporting & QA |
 
 > *Note:* On-demand Markdown, HTML, PDF, and ZIP technical analysis reports can be generated and downloaded directly inside the **📄 Research Reports** page (`pages/09_Research_Reports.py`, exported to `data/exports/`).
